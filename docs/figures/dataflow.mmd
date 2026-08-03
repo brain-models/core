@@ -1,0 +1,47 @@
+flowchart TB
+    subgraph Sensory["Sensory Subsystems"]
+        VIS[Visual]
+        AUD[Auditory]
+        SOM[Somatosensory]
+    end
+
+    THAL[Thalamus<br/>gating/routing]
+    AMYG[Amygdala<br/>affective tagging]
+    HIPPO[Hippocampus<br/>episodic memory]
+    POST[Posterior Cortex<br/>world model]
+    NEURO[Neuromodulation<br/>global scalars]
+    PFC[Prefrontal Cortex<br/>working memory + goals]
+    BG[Basal Ganglia<br/>action selection]
+    CB[Cerebellum<br/>error correction]
+    MOTOR[Motor / Execution]
+
+    VIS --> THAL
+    AUD --> THAL
+    SOM --> THAL
+
+    THAL -->|gated sensory state| AMYG
+    THAL -->|gated sensory state<br/>query + episode to store| HIPPO
+    THAL -->|gated sensory state| POST
+
+    HIPPO -->|episodic recall| POST
+    POST -->|world model state| NEURO
+    POST -->|world model state| PFC
+
+    AMYG -->|affect tag| NEURO
+    AMYG -.->|affective gain bias t+1| THAL
+    AMYG -.->|encoding priority| HIPPO
+
+    NEURO -->|dopamine| BG
+    NEURO -.->|acetylcholine t+1| HIPPO
+    NEURO -.->|norepinephrine| PFC
+
+    PFC -->|action proposals| BG
+    PFC -.->|attention control t+1| THAL
+    PFC -.->|affect regulation t+1| AMYG
+
+    BG -->|selected action| CB
+    BG -->|selected action| MOTOR
+    CB -->|correction| MOTOR
+
+    style NEURO fill:#fbe3e3,stroke:#c0392b,color:#000
+    style AMYG fill:#fdf0e0,stroke:#c47d20,color:#000

@@ -1,0 +1,6 @@
+# Development dependencies for brain-model
+# Install with: python3 -m pip install -r requirements-dev.txt
+
+-e .
+pytest>=7.0
+torch>=2.0

@@ -1,0 +1,31 @@
+# Ownership follows the layout: implementations are delegated, contracts
+# are not.
+#
+# The point is that adding an implementation of one subsystem does not wait
+# on a core reviewer. Anything that affects people who did not ask for it --
+# the interfaces, the wirings, the process docs -- does.
+
+# Default.
+*                                   @attentiontag
+
+# Contracts. Changes here ripple to every implementation, in-tree and out.
+/src/brain_model/core/              @attentiontag
+/src/brain_model/brain.py           @attentiontag
+/docs/rfcs/                         @attentiontag
+/docs/interfaces/                   @attentiontag
+
+# Wirings. A whole-system architecture is a research claim about the
+# decomposition, so it gets the same review bar as the contracts.
+/src/brain_model/architectures/     @attentiontag
+/src/brain_model/preparations.py    @attentiontag
+
+# Subsystems. Add a line delegating a folder as maintainers step forward --
+# this is the mechanism that lets the repo scale past its authors.
+#
+#   /src/brain_model/subsystems/thalamus/    @some-contributor
+#
+/src/brain_model/subsystems/        @attentiontag
+
+# Benchmarks are shared ground: a benchmark defines what "better" means for
+# everyone implementing that subsystem.
+/benchmarks/harness/                @attentiontag

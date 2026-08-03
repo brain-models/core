@@ -1,0 +1,30 @@
+classDiagram
+    direction LR
+    class SensorySubsystem { <<abstract>> }
+    class ThalamusSystem { <<abstract>> }
+    class AmygdalaSystem { <<abstract>> }
+    class NeuromodulationSystem { <<abstract>> }
+    class HippocampusSystem { <<abstract>> }
+    class PosteriorCortexSystem { <<abstract>> }
+    class PrefrontalSystem { <<abstract>> }
+    class BasalGangliaSystem { <<abstract>> }
+    class CerebellumSystem { <<abstract>> }
+    class MotorSystem { <<abstract>> }
+    class GlobalWorkspaceSystem { <<abstract>> }
+
+    SensorySubsystem <|.. MLPVisionEncoder
+    SensorySubsystem <|.. MLPAudioEncoder
+    SensorySubsystem <|.. MLPSomatosensoryEncoder
+    ThalamusSystem <|.. SoftGainThalamus
+    ThalamusSystem <|.. HardRoutingThalamus
+    AmygdalaSystem <|.. FastPathAmygdala
+    NeuromodulationSystem <|.. NamedScalarNeuromodulation
+    NeuromodulationSystem <|.. LearnedChannelNeuromodulation
+    HippocampusSystem <|.. RingBufferHippocampus
+    PosteriorCortexSystem <|.. GRUWorldModel
+    PrefrontalSystem <|.. SlotBasedPrefrontal
+    BasalGangliaSystem <|.. SoftmaxCompetitionBasalGanglia
+    CerebellumSystem <|.. ForwardModelCerebellum
+    MotorSystem <|.. LinearMotorSystem
+    GlobalWorkspaceSystem <|.. AttentionBottleneckWorkspace
+    GlobalWorkspaceSystem <|.. BypassWorkspace

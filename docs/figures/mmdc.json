@@ -1,0 +1,8 @@
+{
+  "theme": "neutral",
+  "themeVariables": { "fontFamily": "Helvetica, Arial, sans-serif", "fontSize": "15px" },
+  "flowchart": { "useMaxWidth": false, "htmlLabels": false, "curve": "basis" },
+  "class": { "useMaxWidth": false, "htmlLabels": false },
+  "classDiagram": { "useMaxWidth": false, "htmlLabels": false },
+  "htmlLabels": false
+}

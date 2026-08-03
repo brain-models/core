@@ -1,0 +1,90 @@
+classDiagram
+    direction LR
+    class Brain {
+        <<abstract>>
+        +sensory_systems: ModuleDict
+        +thalamus: ThalamusSystem
+        +amygdala: AmygdalaSystem
+        +neuromodulation: NeuromodulationSystem
+        +hippocampus: HippocampusSystem
+        +posterior_cortex: PosteriorCortexSystem
+        +prefrontal: PrefrontalSystem
+        +basal_ganglia: BasalGangliaSystem
+        +cerebellum: CerebellumSystem
+        +motor: MotorSystem
+        +global_workspace: GlobalWorkspaceSystem
+        +subsystems() dict
+        +parameter_counts() dict
+        +step(raw_inputs, goal_input, feedback, reward)* MotorCommand
+        +reset()*
+    }
+    class FeedforwardLoopBrain {
+        +step() MotorCommand
+    }
+    class WorkspaceCentricBrain {
+        +workspace_projections: ModuleDict
+        +step() MotorCommand
+    }
+    Brain <|-- FeedforwardLoopBrain
+    Brain <|-- WorkspaceCentricBrain
+    class SensorySubsystem {
+        <<abstract>>
+        +modality: str
+        +forward(raw_input) SensoryEmbedding
+    }
+    class ThalamusSystem {
+        <<abstract>>
+        +forward(embeddings, attention_control, affective_bias) GatedSensoryState
+    }
+    class AmygdalaSystem {
+        <<abstract>>
+        +forward(gated_state, regulation) SalienceTag
+    }
+    class NeuromodulationSystem {
+        <<abstract>>
+        +forward(rpe, world_state, salience) NeuromodulatorState
+    }
+    class HippocampusSystem {
+        <<abstract>>
+        +forward(query_state, neuromodulators) EpisodicRecall
+        +write(episode, timestamp, priority)
+        +replay(batch_size) Tensor
+    }
+    class PosteriorCortexSystem {
+        <<abstract>>
+        +forward(gated_state, recall) WorldModelState
+    }
+    class PrefrontalSystem {
+        <<abstract>>
+        +forward(world_state, goal_input, neuromodulators) WorkingMemoryState
+        +propose_actions(wm_state) List~ActionProposal~
+    }
+    class BasalGangliaSystem {
+        <<abstract>>
+        +forward(proposals, neuromodulators) SelectedAction
+    }
+    class CerebellumSystem {
+        <<abstract>>
+        +forward(efference_copy, feedback) CerebellarCorrection
+    }
+    class MotorSystem {
+        <<abstract>>
+        +forward(selected, correction) MotorCommand
+    }
+    class GlobalWorkspaceSystem {
+        <<abstract>>
+        +common_dim: int
+        +forward(contributions) BroadcastState
+    }
+
+    Brain o-- SensorySubsystem
+    Brain o-- ThalamusSystem
+    Brain o-- AmygdalaSystem
+    Brain o-- NeuromodulationSystem
+    Brain o-- HippocampusSystem
+    Brain o-- PosteriorCortexSystem
+    Brain o-- PrefrontalSystem
+    Brain o-- BasalGangliaSystem
+    Brain o-- CerebellumSystem
+    Brain o-- MotorSystem
+    Brain o-- GlobalWorkspaceSystem

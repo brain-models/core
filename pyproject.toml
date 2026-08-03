@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brain-model"
+version = "0.1.0"
+description = "An open, modular, brain-inspired end-to-end system"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = ["torch>=2.0"]
+
+[project.optional-dependencies]
+# Heavy-dependency subsystem implementations live in their own packages
+# (see CONTRIBUTING.md); extras are for optional deps of in-tree code.
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/attentiontag/brain-model"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Out-of-tree implementations advertise themselves under this group, so an
+# installed package can be discovered without editing this repo. Nothing
+# reads it yet -- discovery is still by browsing the subsystem READMEs --
+# but declaring the group now means external packages written today keep
+# working when a registry lands.
+#
+#   [project.entry-points."brain_model.implementations"]
+#   vit_vision = "my_package.encoders:ViTVisionEncoder"
