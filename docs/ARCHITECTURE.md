@@ -91,21 +91,21 @@ interface.](figures/classes-implementations.svg)
 | Subsystem | Function | Interface in | Interface out | Reference implementation | Open research question | Grounding |
 |---|---|---|---|---|---|---|
 | Sensory (visual/auditory/somatosensory) | Encode raw modality input | raw tensor | `SensoryEmbedding` | `MLPVisionEncoder`, `MLPAudioEncoder`, `MLPSomatosensoryEncoder` (swap for ViT/wav2vec) | Right embedding granularity; frozen vs. co-trained encoders? | [13](#ref-13), [14](#ref-14) |
-| Thalamus | Gate/route sensory streams | embeddings + attention control + affective bias | `GatedSensoryState` | `SoftGainThalamus` (soft gain); `HardRoutingThalamus` (stub) | Hard routing vs. soft gain -- which generalizes better under distraction? | [15](#ref-15), [16](#ref-16), [11](#ref-11), [12](#ref-12), [43](#ref-43), [44](#ref-44), [63](#ref-63), [65](#ref-65) |
-| Amygdala | Fast coarse valence/arousal tagging | `GatedSensoryState` + prefrontal regulation | `SalienceTag` (an annotation alongside the gated state, not a replacement) | `FastPathAmygdala` (shallow net) | Fast-path-only vs. fast+slow dual path? | [17](#ref-17), [18](#ref-18), [45](#ref-45), [46](#ref-46), [48](#ref-48) |
+| Thalamus | Gate/route sensory streams | embeddings + attention control + affective bias | `GatedSensoryState` | `SoftGainThalamus` (soft gain); `HardRoutingThalamus` (stub) | Hard routing vs. soft gain -- which generalizes better under distraction? | [15](#ref-15), [16](#ref-16), [11](#ref-11), [12](#ref-12), [43](#ref-43), [44](#ref-44) |
+| Amygdala | Fast coarse valence/arousal tagging | `GatedSensoryState` + prefrontal regulation | `SalienceTag` (an annotation alongside the gated state, not a replacement) | `FastPathAmygdala` (shallow net) | Fast-path-only vs. fast+slow dual path? | [17](#ref-17), [18](#ref-18), [45](#ref-45), [46](#ref-46) |
 | Neuromodulation | Global broadcast scalars | RPE, world state, salience | `NeuromodulatorState` | `NamedScalarNeuromodulation` (4 fixed scalars); `LearnedChannelNeuromodulation` (stub) | Fixed named channels vs. learned channel count? | [19](#ref-19), [20](#ref-20), [21](#ref-21), [49](#ref-49) |
-| Hippocampus | Episodic memory, replay | query state + neuromodulators / episode to write + encoding priority | `EpisodicRecall` | `RingBufferHippocampus` (cosine-sim soft retrieval) | Prioritized vs. uniform replay? | [22](#ref-22), [23](#ref-23), [24](#ref-24), [25](#ref-25), [26](#ref-26), [27](#ref-27), [28](#ref-28), [47](#ref-47), [48](#ref-48), [59](#ref-59), [60](#ref-60) |
-| Posterior cortex | Statistical world model | gated state + recall | `WorldModelState` | `GRUWorldModel` (swap for JEPA/transformer) | Single world model serving all consumers, or per-consumer read heads? | [29](#ref-29), [30](#ref-30), [31](#ref-31), [32](#ref-32), [33](#ref-33), [61](#ref-61), [62](#ref-62) |
-| Prefrontal cortex | Working memory, goals, planning | world state + goal + neuromodulators | `WorkingMemoryState` (attention control + affect regulation), action proposals | `SlotBasedPrefrontal` (fixed slots) | Bounded (human-like) vs. unbounded working memory capacity? | [35](#ref-35), [36](#ref-36), [37](#ref-37), [46](#ref-46), [49](#ref-49), [50](#ref-50), [64](#ref-64) |
+| Hippocampus | Episodic memory, replay | query state + neuromodulators / episode to write + encoding priority | `EpisodicRecall` | `RingBufferHippocampus` (cosine-sim soft retrieval) | Prioritized vs. uniform replay? | [22](#ref-22), [23](#ref-23), [24](#ref-24), [25](#ref-25), [26](#ref-26), [27](#ref-27), [28](#ref-28), [47](#ref-47), [48](#ref-48) |
+| Posterior cortex | Statistical world model | gated state + recall | `WorldModelState` | `GRUWorldModel` (swap for JEPA/transformer) | Single world model serving all consumers, or per-consumer read heads? | [29](#ref-29), [30](#ref-30), [31](#ref-31), [32](#ref-32), [33](#ref-33) |
+| Prefrontal cortex | Working memory, goals, planning | world state + goal + neuromodulators | `WorkingMemoryState` (attention control + affect regulation), action proposals | `SlotBasedPrefrontal` (fixed slots) | Bounded (human-like) vs. unbounded working memory capacity? | [35](#ref-35), [36](#ref-36), [37](#ref-37), [46](#ref-46), [49](#ref-49), [50](#ref-50) |
 | Basal ganglia | Action selection | proposals + neuromodulators | `SelectedAction` | `SoftmaxCompetitionBasalGanglia` (dopamine-modulated temperature) | Scalar value competition vs. richer multi-objective selection? | [38](#ref-38), [39](#ref-39), [9](#ref-9) |
 | Cerebellum | Error correction, timing | efference copy + feedback | `CerebellarCorrection` | `ForwardModelCerebellum` | One shared corrector vs. one per subsystem (motor + cognitive)? | [40](#ref-40), [41](#ref-41), [42](#ref-42) |
 | Motor | Final actuator commands | selected action + correction | `MotorCommand` | `LinearMotorSystem` | -- | [41](#ref-41) |
 | Global workspace | Capacity-limited shared broadcast | per-subsystem contributions, projected to a common dim | `BroadcastState` | `AttentionBottleneckWorkspace`; `BypassWorkspace` (parameter-free ablation) | Is the bottleneck computationally necessary, or an interpretability convenience? | [43](#ref-43), [44](#ref-44) |
 
 The **Grounding** column points at the neuroscience each subsystem is named
-after and at the ML work its reference implementation (or its intended
-replacement) comes from. It is *not* a claim of equivalence -- see the next
-section. Numbers refer to [References](#references).
+after and at the ML work that motivates its reference implementation or the
+open question it is meant to test. It is *not* a claim of equivalence -- see
+the next section. Numbers refer to [References](#references).
 
 ## What this repo is *not* claiming
 
@@ -124,53 +124,12 @@ section. Numbers refer to [References](#references).
   unimplemented "STUB" alternatives (see table above) meant as starting
   points for people picking up an open question.
 
-## What recent work (2023-2026) changes here
-
-The neuroscience anchors above are mostly decades old, which is
-appropriate -- they are what the subsystem *names* mean. The
-implementation targets and the open questions are a different matter, and
-several have moved recently enough that the table above would be misleading
-without this section.
-
-- **Thalamic gating has a live ML counterpart.** [[63]](#ref-63) is the
-  current state of the hard-routing alternative at scale, and
-  [[65]](#ref-65) applies brain-inspired expert routing to continual
-  learning specifically. Between them, the soft-gain-vs-hard-routing row is
-  a runnable comparison rather than a speculation.
-- **Episodic memory is now a named subfield.** [[59]](#ref-59) proposes
-  five properties episodic memory must have; `EpisodicRecall` should be
-  evaluated against that list, not against intuition. [[60]](#ref-60)
-  learns *what to write* as a function of surprise -- which is the
-  prioritized-vs-uniform replay question in the Hippocampus row, already
-  partly answered.
-- **The world-model placeholder has real replacements.** DreamerV3 now has
-  a peer-reviewed version [[31]](#ref-31), and [[61]](#ref-61) is a
-  concrete JEPA-family video world model with planning. The "swap
-  `GRUWorldModel` for a JEPA" comment is now a specific, available swap.
-- **Connectomes arrived.** [[55]](#ref-55) (whole adult fly brain),
-  [[56]](#ref-56) and [[57]](#ref-57) (a cubic millimetre of mouse visual
-  cortex, wiring plus function) are the first datasets that could turn the
-  anthropomorphic-vs-functional fork in the Thesis into something
-  measurable rather than a matter of taste.
-- **The strongest counter-argument to this repo is also recent.**
-  [[58]](#ref-58) fits a single unstructured model to 10M human choices and
-  beats purpose-built cognitive models, generalising to new tasks and
-  domains -- with no subsystem decomposition at all. Similarly,
-  [[64]](#ref-64) obtains extended deliberation from reinforcement learning
-  on an undifferentiated model rather than from a dedicated planner. Both
-  are evidence for the position this repo bets against: that scale plus the
-  right objective yields the structure, making explicit interfaces
-  unnecessary scaffolding. The honest reading is that the bet is still
-  open.
-- **Others are making a similar bet, independently.** [[66]](#ref-66) is a
-  survey-scale version of this thesis for embodied agents; [[67]](#ref-67)
-  builds nearly this decomposition *inside* one transformer rather than
-  behind interfaces; [[53]](#ref-53) does the decomposition functionally
-  rather than
-  anatomically, and [[54]](#ref-54) reviews how that lineage connects to
-  classical cognitive architectures. Anyone proposing an interface change
-  should check these first -- the design space is better explored than it
-  looks.
+Recent work has sharpened some of the implementation targets, but it has not
+changed the core thesis. The thalamus row now has concrete routing-based
+alternatives to soft gain, the hippocampus row has clearer criteria for what
+counts as episodic memory, and the world-model row has stronger concrete
+replacements for the placeholder GRU. The repo still treats these as
+implementation targets rather than settled claims about the brain.
 
 ## Architectures
 
@@ -552,97 +511,4 @@ doi:[10.1038/s41583-019-0176-7](https://doi.org/10.1038/s41583-019-0176-7)
 cortex while prefrontal cortex carries control; a direct rival to holding
 content in prefrontal slots.
 
-### Recent work (2023-2026)
 
-<a id="ref-51"></a>**[51]** Zador, A., Escola, S., Richards, B., et al.
-(2023). Catalyzing next-generation Artificial Intelligence through NeuroAI.
-*Nature Communications*, 14, 1597.
-doi:[10.1038/s41467-023-37180-x](https://doi.org/10.1038/s41467-023-37180-x)
-
-<a id="ref-52"></a>**[52]** Mineault, P., Zanichelli, N., Peng, J. Z., et
-al. (2024). NeuroAI for AI Safety.
-arXiv:[2411.18526](https://arxiv.org/abs/2411.18526)
-
-<a id="ref-53"></a>**[53]** Sumers, T. R., Yao, S., Narasimhan, K., &
-Griffiths, T. L. (2024). Cognitive Architectures for Language Agents
-(CoALA). *Transactions on Machine Learning Research*.
-arXiv:[2309.02427](https://arxiv.org/abs/2309.02427) -- the closest
-contemporary analogue of this repo's decomposition, done functionally
-(working/episodic/semantic/procedural memory) rather than anatomically.
-
-<a id="ref-54"></a>**[54]** Fan, H., & Lan, Z. (2026). From Cognitive
-Architectures to Language Agents: A Mechanism-Level Review of Lineage,
-Convergence, and Migration Gaps.
-arXiv:[2607.23942](https://arxiv.org/abs/2607.23942)
-
-<a id="ref-55"></a>**[55]** Dorkenwald, S., Matsliah, A., Sterling, A. R.,
-et al. (FlyWire Consortium) (2024). Neuronal wiring diagram of an adult
-brain. *Nature*, 634(8032), 124-138.
-doi:[10.1038/s41586-024-07558-y](https://doi.org/10.1038/s41586-024-07558-y)
-
-<a id="ref-56"></a>**[56]** The MICrONS Consortium (2025). Functional
-connectomics spanning multiple areas of mouse visual cortex. *Nature*,
-640(8058), 435-447.
-doi:[10.1038/s41586-025-08790-w](https://doi.org/10.1038/s41586-025-08790-w)
-
-<a id="ref-57"></a>**[57]** Ding, Z., Fahey, P. G., Papadopoulos, S., et al.
-(2025). Functional connectomics reveals general wiring rule in mouse visual
-cortex. *Nature*, 640(8058), 459-469.
-doi:[10.1038/s41586-025-08840-3](https://doi.org/10.1038/s41586-025-08840-3)
-
-<a id="ref-58"></a>**[58]** Binz, M., Akata, E., Bethge, M., et al. (2025).
-A foundation model to predict and capture human cognition (Centaur).
-*Nature*, 644(8078), 1002-1009.
-doi:[10.1038/s41586-025-09215-4](https://doi.org/10.1038/s41586-025-09215-4)
-
-<a id="ref-59"></a>**[59]** Pink, M., Wu, Q., Vo, V. A., Turek, J., Mu, J.,
-Huth, A., et al. (2025). Position: Episodic Memory is the Missing Piece for
-Long-Term LLM Agents. arXiv:[2502.06975](https://arxiv.org/abs/2502.06975)
--- proposes five properties episodic memory must have (long-term storage,
-explicit reasoning over memories, single-shot learning,
-instance-specificity, contextual binding); a usable spec to test
-`EpisodicRecall` against.
-
-<a id="ref-60"></a>**[60]** Behrouz, A., Zhong, P., & Mirrokni, V. (2025).
-Titans: Learning to Memorize at Test Time. *NeurIPS 2025*.
-arXiv:[2501.00663](https://arxiv.org/abs/2501.00663) -- a learned
-surprise-gated long-term memory written at test time; the modern
-alternative to this repo's ring buffer, and notable for making
-write-priority a learned function of surprise.
-
-<a id="ref-61"></a>**[61]** Assran, M., Bardes, A., Fan, D., et al. (2025).
-V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and
-Planning. arXiv:[2506.09985](https://arxiv.org/abs/2506.09985) -- makes the
-"swap `GRUWorldModel` for a JEPA" note concrete.
-
-<a id="ref-62"></a>**[62]** Rupprecht, T., Zhao, P., Taherin, A., et al.
-(2026). Human Cognition in Machines: A Unified Perspective of World Models.
-arXiv:[2604.16592](https://arxiv.org/abs/2604.16592)
-
-<a id="ref-63"></a>**[63]** DeepSeek-AI (2024). DeepSeek-V3 Technical
-Report. arXiv:[2412.19437](https://arxiv.org/abs/2412.19437) -- large-scale
-sparse expert routing with auxiliary-loss-free load balancing; the current
-state of the hard-routing option in the Thalamus row.
-
-<a id="ref-64"></a>**[64]** Guo, D., Yang, D., Zhang, H., et al. (2025).
-DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning.
-*Nature*, 645(8081), 633-638.
-doi:[10.1038/s41586-025-09422-z](https://doi.org/10.1038/s41586-025-09422-z)
-
-<a id="ref-65"></a>**[65]** Yan, H., Sun, G., Zhou, K., Li, Q., Wang, L., &
-Zhong, Y. (2026). FlyPrompt: Brain-Inspired Random-Expanded Routing with
-Temporal-Ensemble Experts for General Continual Learning.
-arXiv:[2602.01976](https://arxiv.org/abs/2602.01976)
-
-<a id="ref-66"></a>**[66]** Liu, J., Shi, X., Nguyen, T. D., et al. (2025).
-Neural Brain: A Neuroscience-inspired Framework for Embodied Agents.
-arXiv:[2505.07634](https://arxiv.org/abs/2505.07634) -- the closest recent
-survey-scale statement of this repo's own thesis; worth reading before
-proposing an interface change.
-
-<a id="ref-67"></a>**[67]** Jeong, H. (2026). A Miniature Brain Transformer:
-Thalamic Gating, Hippocampal Lateralization, Amygdaloid Salience, and
-Prefrontal Working Memory in Attention-Coupled Latent Memory.
-arXiv:[2603.07217](https://arxiv.org/abs/2603.07217) -- an independent
-attempt at nearly this repo's decomposition, inside a single transformer
-rather than as separate modules behind interfaces.
