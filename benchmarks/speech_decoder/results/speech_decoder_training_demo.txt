@@ -1,0 +1,4 @@
+label=red pred=red
+label=cat pred=red
+label=red pred=red
+label=dog pred=red
