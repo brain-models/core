@@ -1,0 +1,28 @@
+{
+  "benchmark": "vla_speech/pipeline_test_dummy",
+  "implementation": "dummy_tiny__gcp_vm-cuda",
+  "metrics": {
+    "asr_ceiling_all_voices": 0.9285714626312256,
+    "asr_ceiling_target_voice": 0.8571429252624512,
+    "audio_encoder_question_acc": 1.0,
+    "majority_baseline_test": 0.20000000298023224,
+    "question_ablated_exact_match": 0.0,
+    "test_exact_match": 0.3,
+    "test_mel_l1": 0.2973020076751709,
+    "test_token_f1": 0.3,
+    "train_exact_match": 0.7,
+    "train_fraction_of_ceiling": 0.8166666017638363
+  },
+  "notes": "STAGE 1 PIPELINE TEST -- 50 unique image/question pairs. Plumbing check only; the numbers carry no scientific weight. Speech I/O (mel audio encoder, ASR decoder) is pretrained on synthesised speech and frozen; the brain and the synthesis head train. Trained on environment='gcp_vm' device='cuda'; evaluated on device='cuda'.",
+  "provenance": {
+    "device": "cuda",
+    "environment": "gcp_vm",
+    "parameter_count": 524014,
+    "preparation": "dummy_tiny",
+    "seed": 0,
+    "signal_schema_version": 1,
+    "variants": []
+  },
+  "result_schema_version": 1,
+  "subsystem": "system"
+}

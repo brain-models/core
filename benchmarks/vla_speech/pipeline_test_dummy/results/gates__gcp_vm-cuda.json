@@ -1,0 +1,37 @@
+{
+  "gates": {
+    "asr_ceiling_target_voice": 0.8571429252624512,
+    "asr_ceiling_all_voices": 0.9285714626312256,
+    "audio_encoder_question_acc": 1.0,
+    "train_exact_match": 0.7,
+    "test_exact_match": 0.3,
+    "test_token_f1": 0.3,
+    "test_mel_l1": 0.2973020076751709,
+    "question_ablated_exact_match": 0.0,
+    "majority_baseline_test": 0.20000000298023224,
+    "train_fraction_of_ceiling": 0.8166666017638363
+  },
+  "verdicts": {
+    "fit_gate": "FAIL -- reaches 95% of the decoder ceiling on data it has seen (a capacity and gradient-path check, not a generalisation claim)",
+    "text_dependency_gate": "PASS -- shuffling the spoken question hurts",
+    "above_majority_gate": "PASS -- beats answering with the most common word"
+  },
+  "environment": "gcp_vm",
+  "device": "cuda",
+  "parameter_report": {
+    "sensory.visual": 21472,
+    "sensory.somatosensory": 1664,
+    "thalamus": 3084,
+    "amygdala": 3187,
+    "neuromodulation": 272,
+    "hippocampus": 0,
+    "posterior_cortex": 41472,
+    "prefrontal": 68948,
+    "basal_ganglia": 0,
+    "cerebellum": 12545,
+    "motor": 9312,
+    "motor.speech_synth": 362058,
+    "[frozen] sensory.auditory": 8928,
+    "[frozen] asr_decoder": 13511
+  }
+}

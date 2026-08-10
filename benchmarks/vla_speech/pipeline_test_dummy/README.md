@@ -227,9 +227,21 @@ Splits are by image. Test additionally uses the held-out voice `Daniel` (en_GB) 
 
 ## Known issues / next steps
 
-- **All three gates now pass** (fit, text-dependency, above-majority) at
-  `aux_text_weight=1.0, synth_hidden=256`. See "Why the fit gate failed"
-  above for how that config was found.
+- **TODO -- CPU and GPU disagree on the fit gate, with this same config.**
+  `local-cpu` passes (`train_fraction_of_ceiling` 1.005); `gcp_vm-cuda`
+  fails (0.817), reproducibly -- re-running on GPU with
+  `runtime.seed_everything()` gives exactly 0.817 again, not a nearby
+  number, so this is not run-to-run flakiness. `aux_text_weight` and
+  `synth_hidden` were tuned by a sweep that only ran on CPU; whether a
+  GPU-specific sweep closes the gap, or this is an inherent CPU/CUDA
+  numerical difference at this model/dataset size, is not yet known. See
+  `gcp/README.md`'s "Known gap" section. Until this is resolved, read
+  `gcp_vm-cuda`'s numbers as "how this config trains on this hardware," not
+  as a verdict on the architecture.
+- **All three gates pass on `local-cpu`** (fit, text-dependency,
+  above-majority) at `aux_text_weight=1.0, synth_hidden=256`. See "Why the
+  fit gate failed" above for how that config was found. This does not
+  currently hold on `gcp_vm-cuda` -- see the TODO above.
 - **`green` is confusable with `blue`** even for the frozen ASR on real
   speech (voice-dependent). Not a brain defect; worth knowing when reading
   a confusion matrix.
