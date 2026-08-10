@@ -58,8 +58,9 @@ def _load_model(cfg, tag: str, device: torch.device) -> tuple[VLAScaleModel, dic
 
 
 def _accuracy(model, split) -> float:
-    with torch.no_grad():
-        logits = model(split.images, split.tokens)
+    # Batched (see VLAScaleModel.forward_batched): a full-split forward at
+    # stage-3 scale exhausted GPU memory outright on the first real run.
+    logits = model.forward_batched(split.images, split.tokens)
     return (logits.argmax(-1) == split.answer_idx).float().mean().item()
 
 
@@ -89,8 +90,7 @@ def evaluate(
 
     test = splits["test"]
     shuffled_tokens = test.tokens[torch.roll(torch.arange(len(test), device=device), shifts=1)]
-    with torch.no_grad():
-        abl_logits = model(test.images, shuffled_tokens)
+    abl_logits = model.forward_batched(test.images, shuffled_tokens)
     abl_acc = (abl_logits.argmax(-1) == test.answer_idx).float().mean().item()
 
     gates = {

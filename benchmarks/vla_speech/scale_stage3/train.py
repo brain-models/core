@@ -71,10 +71,12 @@ def train(
         epoch_loss /= len(tr)
 
         model.eval()
-        with torch.no_grad():
-            val_logits = model(va.images, va.tokens)
-            val_loss = ce(val_logits, va.answer_idx).item()
-            val_acc = (val_logits.argmax(-1) == va.answer_idx).float().mean().item()
+        # Batched, not one shot: a full split forward at stage-3 scale
+        # (thousands of examples) can exceed GPU memory outright -- see
+        # VLAScaleModel.forward_batched's docstring.
+        val_logits = model.forward_batched(va.images, va.tokens, batch_size=cfg.batch_size)
+        val_loss = ce(val_logits, va.answer_idx).item()
+        val_acc = (val_logits.argmax(-1) == va.answer_idx).float().mean().item()
         history.append({"epoch": epoch, "train_loss": epoch_loss,
                         "val_loss": val_loss, "val_acc": val_acc})
 

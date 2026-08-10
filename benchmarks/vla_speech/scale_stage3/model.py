@@ -131,3 +131,21 @@ class VLAScaleModel(nn.Module):
 
     def trainable_parameters(self) -> int:
         return sum(p.numel() for p in self.parameters() if p.requires_grad)
+
+    def forward_batched(self, images: torch.Tensor, question_tokens: torch.Tensor,
+                         batch_size: int = 32) -> torch.Tensor:
+        """Run inference over a whole split in chunks, under `torch.no_grad()`.
+
+        `forward()` runs one DINOv2 ViT pass plus a `world=1200` GRUCell step
+        per example; a full split (thousands of examples at stage-3 scale,
+        as opposed to the tens stage 1 ever had) in a single call exhausts
+        GPU memory outright rather than merely running slowly -- this method
+        exists so evaluation never does that, independent of how big the
+        split being scored is.
+        """
+        outputs = []
+        with torch.no_grad():
+            for start in range(0, images.shape[0], batch_size):
+                sel = slice(start, start + batch_size)
+                outputs.append(self(images[sel], question_tokens[sel]))
+        return torch.cat(outputs, dim=0)
