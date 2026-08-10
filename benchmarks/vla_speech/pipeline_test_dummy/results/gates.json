@@ -1,17 +1,18 @@
 {
   "gates": {
-    "asr_ceiling_clean": 0.8928571343421936,
-    "asr_ceiling_augmented": 0.8910714387893677,
+    "asr_ceiling_target_voice": 0.8571428656578064,
+    "asr_ceiling_all_voices": 0.8928571343421936,
     "audio_encoder_question_acc": 1.0,
-    "train_exact_match": 0.7444444444444445,
-    "test_exact_match": 0.4,
-    "test_token_f1": 0.4,
-    "test_mel_l1": 0.28359633684158325,
+    "train_exact_match": 0.8611111111111112,
+    "test_exact_match": 0.7,
+    "test_token_f1": 0.7,
+    "test_mel_l1": 0.16559907793998718,
     "question_ablated_exact_match": 0.0,
-    "majority_baseline_test": 0.20000000298023224
+    "majority_baseline_test": 0.20000000298023224,
+    "train_fraction_of_ceiling": 1.004629619649531
   },
   "verdicts": {
-    "overfit_gate": "FAIL -- fits the training split",
+    "fit_gate": "PASS -- reaches 95% of the decoder ceiling on data it has seen (a capacity and gradient-path check, not a generalisation claim)",
     "text_dependency_gate": "PASS -- shuffling the spoken question hurts",
     "above_majority_gate": "PASS -- beats answering with the most common word"
   },
@@ -27,7 +28,7 @@
     "basal_ganglia": 0,
     "cerebellum": 12545,
     "motor": 9312,
-    "motor.speech_synth": 181706,
+    "motor.speech_synth": 362058,
     "[frozen] sensory.auditory": 8928,
     "[frozen] asr_decoder": 13511
   }

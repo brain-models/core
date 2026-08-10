@@ -34,9 +34,15 @@ from benchmarks.vla_speech.pipeline_test_dummy.config import CONFIG, QUESTIONS
 def build_frozen_apparatus(cfg, manifest, splits) -> tuple[nn.Module, dict[str, float]]:
     """Pretrain and freeze the ASR decoder and the audio encoder."""
     asr_mel, asr_label = manifest["_asr"]
+    # Answer clips were written answer-major (for answer: for voice: ...), so
+    # the target voice's rows are a fixed stride through the stack.
+    voices = manifest["voices_train"] + [manifest["voice_heldout"]]
+    v = voices.index(manifest["voice_answer"])
+    target_rows = [a * len(voices) + v for a in range(len(manifest["answers"]))]
     asr, ceilings = pretrain_asr(
         asr_mel, asr_label, n_answers=len(manifest["answers"]),
         hidden=cfg.asr_hidden, epochs=cfg.asr_epochs, seed=cfg.seed,
+        target_voice_rows=target_rows,
     )
 
     model = VLASpeechModel(cfg, asr=asr)

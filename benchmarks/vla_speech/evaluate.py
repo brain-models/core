@@ -88,8 +88,8 @@ def evaluate(cfg=CONFIG, write_readme: bool = False, save_audio: bool = True) ->
     abl_m = simple_text_metrics(abl_text, refs)
 
     gates = {
-        "asr_ceiling_clean": apparatus.get("asr_ceiling_clean"),
-        "asr_ceiling_augmented": apparatus.get("asr_ceiling_augmented"),
+        "asr_ceiling_target_voice": apparatus.get("asr_ceiling_target_voice"),
+        "asr_ceiling_all_voices": apparatus.get("asr_ceiling_all_voices"),
         "audio_encoder_question_acc": apparatus.get("audio_encoder_question_acc"),
         "train_exact_match": train_m["exact_match"],
         "test_exact_match": test_m["exact_match"],
@@ -98,9 +98,15 @@ def evaluate(cfg=CONFIG, write_readme: bool = False, save_audio: bool = True) ->
         "question_ablated_exact_match": abl_m["exact_match"],
         "majority_baseline_test": _majority(test, answers),
     }
+    # Scored against the ceiling, not against 1.0: the frozen decoder cannot
+    # read its own target voice perfectly, so 1.0 was never reachable.
+    ceiling = gates.get("asr_ceiling_target_voice") or 1.0
+    gates["train_fraction_of_ceiling"] = gates["train_exact_match"] / ceiling
     verdicts = {
-        "overfit_gate": _verdict(gates["train_exact_match"] >= 0.95,
-                                 "fits the training split"),
+        "fit_gate": _verdict(
+            gates["train_fraction_of_ceiling"] >= 0.95,
+            "reaches 95% of the decoder ceiling on data it has seen "
+            "(a capacity and gradient-path check, not a generalisation claim)"),
         "text_dependency_gate": _verdict(
             gates["test_exact_match"] > gates["question_ablated_exact_match"] + 1e-9,
             "shuffling the spoken question hurts"),

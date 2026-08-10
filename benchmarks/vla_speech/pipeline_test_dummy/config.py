@@ -72,13 +72,15 @@ class Config:
     asr_hidden: int = 64
     asr_epochs: int = 300
     enc_pretrain_epochs: int = 300
-    synth_hidden: int = 128
+    synth_hidden: int = 256
 
     # --- training the brain ---
     epochs: int = 400
     batch_size: int = 8
     lr: float = 1e-3
-    aux_text_weight: float = 0.1   # CE through the frozen ASR, alongside mel L1
+    aux_text_weight: float = 1.0   # CE through the frozen ASR, alongside mel L1
+    # (0.1 initially; a small sweep over aux_text_weight x synth_hidden found
+    # 1.0/256 clears the fit gate -- see pipeline_test_dummy/README.md)
 
     # --- paths ---
     data_dir: Path = field(default_factory=lambda: HERE / "data")

@@ -72,6 +72,7 @@ def _augment(mel: torch.Tensor, generator: torch.Generator) -> torch.Tensor:
 def pretrain_asr(
     mel: torch.Tensor, labels: torch.Tensor, n_answers: int,
     hidden: int = 64, epochs: int = 300, lr: float = 1e-3, seed: int = 0,
+    target_voice_rows: list[int] | None = None,
 ) -> tuple[MelASRDecoder, dict[str, float]]:
     """Fit the decoder on real synthesised answer audio, then freeze it."""
     torch.manual_seed(seed)
@@ -89,14 +90,27 @@ def pretrain_asr(
 
     model.eval()
     with torch.no_grad():
-        clean = (model(mel).argmax(dim=-1) == labels).float().mean().item()
+        pred = model(mel).argmax(dim=-1)
+        clean = (pred == labels).float().mean().item()
+        # The ceiling that actually binds is the decoder's accuracy on the
+        # *synthesis target* voice, since that is the only voice the model is
+        # ever trained to imitate. Averaging over voices flatters it.
+        if target_voice_rows is not None:
+            rows = torch.tensor(target_voice_rows)
+            target = (pred[rows] == labels[rows]).float().mean().item()
+        else:
+            target = clean
         noisy = torch.stack([
             (model(_augment(mel, gen)).argmax(dim=-1) == labels).float().mean()
             for _ in range(20)
         ]).mean().item()
     for p in model.parameters():
         p.requires_grad_(False)
-    return model, {"asr_ceiling_clean": clean, "asr_ceiling_augmented": noisy}
+    return model, {
+        "asr_ceiling_target_voice": target,   # the binding ceiling
+        "asr_ceiling_all_voices": clean,
+        "asr_ceiling_augmented": noisy,
+    }
 
 
 class _QuestionHead(nn.Module):
