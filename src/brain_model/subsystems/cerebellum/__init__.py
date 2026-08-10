@@ -12,12 +12,15 @@ open invitations, not things that can be constructed.
 from __future__ import annotations
 
 from brain_model.subsystems.cerebellum.forward_model import ForwardModelCerebellum
+from brain_model.subsystems.cerebellum.mixture_of_experts import MixtureOfExpertsCerebellum
 
 IMPLEMENTATIONS = [
     ForwardModelCerebellum,
+    MixtureOfExpertsCerebellum,
 ]
 
 __all__ = [
     "ForwardModelCerebellum",
+    "MixtureOfExpertsCerebellum",
     "IMPLEMENTATIONS",
 ]
