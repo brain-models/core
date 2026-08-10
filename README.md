@@ -16,8 +16,7 @@ research questions each subsystem raises. Each subsystem is cited back to
 the neuroscience it is named after and the ML work its reference
 implementation comes from -- see
 [References](docs/ARCHITECTURE.md#references).
-See **[docs/Paper.md](docs/Paper.md)** for a growing comparison to related
-work and a place to assemble future paper content.
+
 ## Quickstart
 
 ```bash

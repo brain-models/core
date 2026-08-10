@@ -5,8 +5,8 @@ without coordinating with anyone, and without breaking their work.** Almost
 every layout decision here follows from that.
 
 ```bash
-git clone https://github.com/attentiontag/brain-model
-cd brain-model
+git clone https://github.com/brain-models/core
+cd core
 pip install -e ".[dev]"
 python example.py
 ```
