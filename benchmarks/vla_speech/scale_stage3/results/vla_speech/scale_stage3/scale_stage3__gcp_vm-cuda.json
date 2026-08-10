@@ -1,0 +1,22 @@
+{
+  "benchmark": "vla_speech/scale_stage3",
+  "implementation": "scale_stage3__gcp_vm-cuda",
+  "metrics": {
+    "majority_baseline_test": 0.3050000071525574,
+    "question_ablated_exact_match": 0.008333333767950535,
+    "test_exact_match": 0.5188888907432556,
+    "train_exact_match": 0.511904776096344
+  },
+  "notes": "STAGE 3 -- image + text question -> text answer, on a locally generated CLEVR-style compositional VQA dataset (see dataset.py for why this is not the original CLEVR download). DINOv2 vision is frozen; the text encoder, world model, hippocampus, basal ganglia, cerebellum, and answer head all train. Trained on environment='gcp_vm' device='cuda'; evaluated on device='cuda'.",
+  "provenance": {
+    "device": "cuda",
+    "environment": "gcp_vm",
+    "parameter_count": 13840707,
+    "preparation": "scale_stage3",
+    "seed": 0,
+    "signal_schema_version": 1,
+    "variants": []
+  },
+  "result_schema_version": 1,
+  "subsystem": "system"
+}

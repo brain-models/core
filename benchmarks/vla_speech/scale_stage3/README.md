@@ -1,12 +1,14 @@
 # Stage 3 — image + text question → text answer, at scale
 
-> **⚠ Wiring smoke test checked in here, not a result.** The numbers below
-> are from 60 scenes / 15 epochs on a laptop CPU, with the **real** frozen
-> DINOv2 ViT-S/14 backbone (see "Known issues" for a `torch.hub` gotcha hit
-> and fixed along the way). They exist to prove the pipeline runs end to
-> end with the locked-in stage-3 components, not to claim anything about
-> the architecture. The real run needs a few thousand scenes on an actual
-> GPU — see "Scaling to the real run" below.
+> **⚠ First real scale run checked in here, and it surfaced a real training
+> problem: read "Training collapsed after epoch 17" before trusting these
+> numbers as more than a directional result.** 4000 scenes, 150 epochs, on
+> one L4 GPU (`run=gcp_vm-cuda`), completed in 6099.6s (~1.7h, well under
+> the 5-6h budget). Checkpoint selection on validation accuracy saved the
+> model from before the collapse, so the reported gates are from a real,
+> reasonably-trained checkpoint (epoch 17) -- but the collapse itself is an
+> open problem, not a footnote. The 60-scene/15-epoch CPU numbers from the
+> original smoke test are kept further down for reference.
 
 ## Why this task, not the original stage-1/2 speech task
 
@@ -85,7 +87,53 @@ surface earlier because stage 1/2 use the default `RingBufferHippocampus`,
 whose retrieval path carries no gradient, so nothing needed the buffer's
 version to stay stable.
 
-## Parameter count (smoke-test config, `world=1200`)
+## Training collapsed after epoch 17
+
+The validation-accuracy curve on the full 4000-scene run:
+
+| epoch | val_acc |
+|---|---|
+| 0 | 0.51 |
+| 10 | 0.50 |
+| 17 (best, checkpointed) | 0.51 |
+| 20 | 0.36 |
+| 30 | 0.30 |
+| 40-149 | **0.30, flat** |
+
+Train and val cross-entropy both converge to the *identical* constant
+(`2.1704`/`2.1705`) from epoch ~30 onward and stay there for 120 epochs --
+the signature of the model settling into a near-constant output regardless
+of input, not of a converged good solution. `val_acc=0.30` is
+indistinguishable from `majority_baseline_test` (0.305): after the
+collapse, the model is answering with (something close to) the most common
+answer for every input.
+
+**Why the reported numbers are still legitimate**: checkpoint selection is
+on validation accuracy, not loss (`train.py`, same reasoning as stage 1) --
+the checkpoint actually saved and evaluated is from epoch 17, before the
+collapse, not the degenerate end state. `question_dependency_gate` on that
+checkpoint drops from 0.519 to 0.008 under ablation, near-total collapse
+under shuffling -- a strong, real signal that the epoch-17 model uses the
+question.
+
+**Why this is still a real problem, not just a footnote**: nothing in
+`train.py` would have caught this if checkpoint selection had not happened
+to save a good early epoch -- there's no early stopping, and no signal
+fires when training destabilizes. Anyone re-running this expecting more
+epochs to help will instead get 130 wasted epochs converging to the
+majority baseline. Leading hypothesis, not yet confirmed: no gradient
+clipping anywhere in `train.py`, combined with a large (`world=1200`)
+GRU-based world model -- a plausible route to a late instability that
+"recovers" into a degenerate fixed point rather than diverging to NaN
+outright (which would at least be loud). Worth checking, in order: (1) add
+`torch.nn.utils.clip_grad_norm_` and re-run, (2) log gradient norms per
+epoch to see whether they spike right before epoch ~20, (3) check whether
+`MixtureOfExpertsCerebellum`'s router collapses to a few experts around
+the same epoch (`last_load_balance_loss`/`last_gate_weights` already exist
+for exactly this kind of inspection, just not wired into this training
+loop's logging yet).
+
+## Parameter count (`world=1200`)
 
 | component | params |
 |---|---|
@@ -110,7 +158,11 @@ consistent with the target discussed before this build started; total
 trainable parameters (13.8M) plus frozen DINOv2 (~22M) is comfortably
 under the <100M total budget.
 
-## Smoke-test evaluation (60 scenes, 15 epochs, CPU, real DINOv2)
+## Original wiring smoke test (60 scenes, 15 epochs, CPU, real DINOv2)
+
+Kept for reference -- this is what was checked before attempting the full
+scale run, not the current result. See the generated block at the bottom
+of this file for the actual `gcp_vm-cuda` numbers.
 
 | metric | value |
 |---|---|
@@ -134,10 +186,7 @@ before its capacity/hyperparameter sweep (see "Why the fit gate failed and
 what fixed it" there) -- that kind of tuning is out of scope for a smoke
 test and belongs to the real scale run.
 
-## Scaling to the real run (~5-6h on one L4)
-
-`n_scenes=60` and `epochs=15` above are smoke-test defaults. For the real
-run:
+## Scaling to the real run -- done, ~1.7h of the 5-6h budget
 
 ```bash
 python -m benchmarks.vla_speech.scale_stage3.dataset --build --n-scenes 4000
@@ -145,16 +194,34 @@ python -m benchmarks.vla_speech.scale_stage3.train    --env gcp_vm --device cuda
 python -m benchmarks.vla_speech.scale_stage3.evaluate --env gcp_vm --device cuda --write-readme
 ```
 
-4000 scenes x 3 questions/scene = 12,000 examples; at this model's size
-(~14M trainable + a frozen ViT-S/14 forward pass per image) a rough budget
-on a single L4 is a small number of minutes per epoch, leaving headroom
-inside 5-6h for a short hyperparameter sweep the way stage 1 needed one
-(see "A small sweep... closes it" there) rather than assuming the first
-config converges cleanly. Reuse `../gcp/` unchanged -- it is shared,
-parameterized infra, not stage-1-specific (see its README).
+Ran on one L4, `us-west4-a` (every `us-central1`/`us-west1` zone hit L4
+stockout that day -- see `gcp/README.md`'s zone-retry loop). 4000 scenes x
+3 questions/scene = 12,000 examples, 150 epochs, completed in 6099.6s
+(~1.7h) -- well under budget, leaving room for the gradient-clipping fix
+and re-run this README's "Training collapsed" section calls for, inside
+the same 5-6h window. First attempt at this scale crashed with a CUDA OOM
+during the validation pass (see "Known issues") before a code fix and
+re-run succeeded.
 
 ## Known issues / next steps
 
+- **Open, highest priority: the epoch-17 training collapse** -- see its own
+  section above. Add gradient clipping and re-run before treating this
+  config as settled; 130 of 150 epochs on the full run were wasted
+  converging to the majority baseline.
+- **The full-scale run's first attempt crashed with a CUDA out-of-memory
+  error**, not a wiring problem: `train.py`'s validation pass and
+  `evaluate.py`'s accuracy scoring both ran an entire split through the
+  model in one forward call, a pattern carried over from stage 1 where the
+  full split was a few dozen examples. At 4000 scenes (~1800 val examples
+  through DINOv2 + a `world=1200` GRUCell) that exhausted the L4's 22GB
+  outright. Fixed with `VLAScaleModel.forward_batched()`, used by both
+  files now; the re-run with the fix completed cleanly.
+- **CUDA is now tested and works**, including the ops flagged as a risk
+  before this run (`MixtureOfExpertsCerebellum`'s `topk`/`scatter_`
+  routing, `LearnedKeyHippocampus`'s retrieval path) -- no
+  determinism/correctness issue surfaced from those specifically; the
+  actual problem found was the unrelated collapse above.
 - **`torch.hub.load` needs `skip_validation=True` here, and now has it.**
   The first attempt hit `HTTP Error 403: rate limit exceeded` -- not
   against the weights host (`dl.fbaipublicfiles.com`), but against GitHub's
@@ -175,17 +242,61 @@ parameterized infra, not stage-1-specific (see its README).
   `gcp/README.md`'s "Known gap") has not been re-checked for this model;
   assume it applies until measured, given it was traced to generic
   CPU/CUDA kernel differences rather than anything speech-specific.
-- **CUDA is untested for the new components specifically.** Stage 1/2 proved
-  the device plumbing (`runtime.py`) on GCP CUDA, but `MixtureOfExpertsCerebellum`'s
-  `topk`/`scatter_` routing, `LearnedKeyHippocampus`'s retrieval path, and
-  DINOv2's ViT forward pass have only run on CPU (and once on Apple
-  Silicon MPS) so far -- notably, `runtime.py`'s own `seed_everything()`
-  docstring already flags scatter/index-based ops as the class most likely
-  to lack a deterministic CUDA implementation, which is exactly what the
-  cerebellum's routing is built from. Run a short CUDA smoke test on the
-  GCP VM before committing to the full run, the same way stage 2 caught
-  device-specific issues stage 1 couldn't.
-- **No hyperparameter sweep yet** -- `epochs=60`, `lr=1e-3`, `world=1200`
-  etc. in `config.py` are reasonable starting points, not tuned values;
-  expect the real run to need the same kind of sweep stage 1's README
-  documents, not a first-try pass.
+- **No hyperparameter sweep yet, and the collapse above means one is
+  overdue** -- `epochs=150`, `lr=1e-3`, `world=1200` etc. in `config.py`
+  are starting points, not tuned values. Gradient clipping should come
+  before a sweep, not alongside one, since a sweep run through an unstable
+  training loop would mostly be measuring when each config happens to
+  collapse rather than how good it is.
+- **CPU/GPU numeric divergence** (documented for stage 1/2 in
+  `gcp/README.md`'s "Known gap") has not been re-checked for this model;
+  assume it applies until measured, given it was traced to generic
+  CPU/CUDA kernel differences rather than anything speech-specific.
+
+<!-- GENERATED:BEGIN -- written by evaluate.py --write-readme (run=gcp_vm-cuda); do not edit by hand -->
+
+_Numbers below are from run `gcp_vm-cuda`, the full 4000-scene run (checkpoint from epoch 17, before the collapse documented above)._
+
+### Dataset size
+
+| scenes | questions | train | val | test | attribute | count | existence |
+|---|---|---|---|---|---|---|---|
+| 4000 | 12000 | 8400 | 1800 | 1800 | 3808 | 4095 | 4097 |
+
+### Parameter count
+
+| component | params |
+|---|---|
+| `[frozen] sensory.visual.dinov2_backbone` | 22,056,576 |
+| `posterior_cortex` | 11,932,800 |
+| `hippocampus` | 1,181,184 |
+| `prefrontal` | 259,878 |
+| `sensory.instruction` | 109,120 |
+| `sensory.visual.readout` | 98,560 |
+| `cerebellum` | 70,025 |
+| `motor` | 65,792 |
+| `thalamus` | 49,164 |
+| `amygdala` | 24,707 |
+| `motor.answer_head` | 19,092 |
+| `basal_ganglia` | 16,513 |
+| `sensory.somatosensory` | 9,056 |
+| `neuromodulation` | 4,816 |
+| **total trainable** | **13,840,707** |
+
+### Evaluation
+
+| metric | value |
+|---|---|
+| train_exact_match | 0.512 |
+| test_exact_match | 0.519 |
+| question_ablated_exact_match | 0.008 |
+| majority_baseline_test | 0.305 |
+
+| gate | verdict |
+|---|---|
+| fit_gate | FAIL -- reaches 95% train accuracy (a capacity and gradient-path check, not a generalisation claim) |
+| question_dependency_gate | PASS -- shuffling the question hurts |
+| above_majority_gate | PASS -- beats answering with the most common word |
+
+<!-- GENERATED:END -->
+

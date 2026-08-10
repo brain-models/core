@@ -1,0 +1,31 @@
+{
+  "gates": {
+    "train_exact_match": 0.511904776096344,
+    "test_exact_match": 0.5188888907432556,
+    "question_ablated_exact_match": 0.008333333767950535,
+    "majority_baseline_test": 0.3050000071525574
+  },
+  "verdicts": {
+    "fit_gate": "FAIL -- reaches 95% train accuracy (a capacity and gradient-path check, not a generalisation claim)",
+    "question_dependency_gate": "PASS -- shuffling the question hurts",
+    "above_majority_gate": "PASS -- beats answering with the most common word"
+  },
+  "environment": "gcp_vm",
+  "device": "cuda",
+  "parameter_report": {
+    "sensory.instruction": 109120,
+    "sensory.somatosensory": 9056,
+    "thalamus": 49164,
+    "amygdala": 24707,
+    "neuromodulation": 4816,
+    "hippocampus": 1181184,
+    "posterior_cortex": 11932800,
+    "prefrontal": 259878,
+    "basal_ganglia": 16513,
+    "cerebellum": 70025,
+    "motor": 65792,
+    "motor.answer_head": 19092,
+    "[frozen] sensory.visual.dinov2_backbone": 22056576,
+    "sensory.visual.readout": 98560
+  }
+}
