@@ -1,0 +1,34 @@
+{
+  "gates": {
+    "asr_ceiling_clean": 0.8928571343421936,
+    "asr_ceiling_augmented": 0.8910714387893677,
+    "audio_encoder_question_acc": 1.0,
+    "train_exact_match": 0.7444444444444445,
+    "test_exact_match": 0.4,
+    "test_token_f1": 0.4,
+    "test_mel_l1": 0.28359633684158325,
+    "question_ablated_exact_match": 0.0,
+    "majority_baseline_test": 0.20000000298023224
+  },
+  "verdicts": {
+    "overfit_gate": "FAIL -- fits the training split",
+    "text_dependency_gate": "PASS -- shuffling the spoken question hurts",
+    "above_majority_gate": "PASS -- beats answering with the most common word"
+  },
+  "parameter_report": {
+    "sensory.visual": 21472,
+    "sensory.somatosensory": 1664,
+    "thalamus": 3084,
+    "amygdala": 3187,
+    "neuromodulation": 272,
+    "hippocampus": 0,
+    "posterior_cortex": 41472,
+    "prefrontal": 68948,
+    "basal_ganglia": 0,
+    "cerebellum": 12545,
+    "motor": 9312,
+    "motor.speech_synth": 181706,
+    "[frozen] sensory.auditory": 8928,
+    "[frozen] asr_decoder": 13511
+  }
+}

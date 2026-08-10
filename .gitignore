@@ -2,3 +2,10 @@ __pycache__/
 *.pyc
 .venv/
 *.egg-info/
+
+# VLA speech pipeline: rendered audio and checkpoints are build artifacts.
+# Features (features.npz) and the manifest ARE checked in so training needs
+# no speech synthesiser -- see benchmarks/vla_speech/audio.py.
+benchmarks/vla_speech/**/data/wav/
+benchmarks/vla_speech/**/checkpoints/
+benchmarks/vla_speech/**/results/audio_samples/

@@ -1,0 +1,25 @@
+{
+  "benchmark": "vla_speech/pipeline_test_dummy",
+  "implementation": "dummy_tiny",
+  "metrics": {
+    "asr_ceiling_augmented": 0.8910714387893677,
+    "asr_ceiling_clean": 0.8928571343421936,
+    "audio_encoder_question_acc": 1.0,
+    "majority_baseline_test": 0.20000000298023224,
+    "question_ablated_exact_match": 0.0,
+    "test_exact_match": 0.4,
+    "test_mel_l1": 0.28359633684158325,
+    "test_token_f1": 0.4,
+    "train_exact_match": 0.7444444444444445
+  },
+  "notes": "STAGE 1 PIPELINE TEST -- 50 unique image/question pairs. Plumbing check only; the numbers carry no scientific weight. Speech I/O (mel audio encoder, ASR decoder) is pretrained on synthesised speech and frozen; the brain and the synthesis head train.",
+  "provenance": {
+    "parameter_count": 343662,
+    "preparation": "dummy_tiny",
+    "seed": 0,
+    "signal_schema_version": 1,
+    "variants": []
+  },
+  "result_schema_version": 1,
+  "subsystem": "system"
+}

@@ -1,0 +1,2573 @@
+{
+  "config": {
+    "name": "dummy_tiny",
+    "n_images": 25,
+    "image_size": 32,
+    "seed": 0,
+    "split_images": [
+      15,
+      5,
+      5
+    ],
+    "n_mels": 24,
+    "question_frames": 96,
+    "answer_frames": 56,
+    "embed": 32,
+    "world": 64,
+    "goal": 32,
+    "action": 32,
+    "actuator": 96,
+    "speech": 64,
+    "attention_control": 32,
+    "regulation": 16,
+    "num_slots": 4,
+    "memory_capacity": 64,
+    "top_k": 2,
+    "asr_hidden": 64,
+    "asr_epochs": 300,
+    "enc_pretrain_epochs": 300,
+    "synth_hidden": 128,
+    "epochs": 400,
+    "batch_size": 8,
+    "lr": 0.001,
+    "aux_text_weight": 0.1,
+    "data_dir": "/Users/arvindsaraf/Lab/brain-models/core/benchmarks/vla_speech/pipeline_test_dummy/data",
+    "ckpt_dir": "/Users/arvindsaraf/Lab/brain-models/core/benchmarks/vla_speech/pipeline_test_dummy/checkpoints",
+    "results_dir": "/Users/arvindsaraf/Lab/brain-models/core/benchmarks/vla_speech/pipeline_test_dummy/results"
+  },
+  "answers": [
+    "red",
+    "blue",
+    "green",
+    "yellow",
+    "circle",
+    "square",
+    "triangle"
+  ],
+  "questions": [
+    "what colour is this",
+    "what shape is this"
+  ],
+  "voices_train": [
+    "Fred",
+    "Kathy",
+    "Junior"
+  ],
+  "voice_heldout": "Daniel",
+  "voice_answer": "Fred",
+  "norm": {
+    "mean": -5.537765026092529,
+    "std": 6.499227523803711
+  },
+  "entries": [
+    {
+      "feat_idx": 0,
+      "image_idx": 0,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 1,
+      "image_idx": 0,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 2,
+      "image_idx": 0,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 3,
+      "image_idx": 0,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 4,
+      "image_idx": 0,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 5,
+      "image_idx": 0,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 6,
+      "image_idx": 0,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 7,
+      "image_idx": 0,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 8,
+      "image_idx": 0,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 9,
+      "image_idx": 0,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 10,
+      "image_idx": 0,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 11,
+      "image_idx": 0,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 12,
+      "image_idx": 1,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 13,
+      "image_idx": 1,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 14,
+      "image_idx": 1,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 15,
+      "image_idx": 1,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 16,
+      "image_idx": 1,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 17,
+      "image_idx": 1,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 18,
+      "image_idx": 1,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 19,
+      "image_idx": 1,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 20,
+      "image_idx": 1,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 21,
+      "image_idx": 1,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 22,
+      "image_idx": 1,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 23,
+      "image_idx": 1,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 24,
+      "image_idx": 2,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 25,
+      "image_idx": 2,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 26,
+      "image_idx": 2,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 27,
+      "image_idx": 2,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 28,
+      "image_idx": 2,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 29,
+      "image_idx": 2,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 30,
+      "image_idx": 2,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 31,
+      "image_idx": 2,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 32,
+      "image_idx": 2,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 33,
+      "image_idx": 2,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 34,
+      "image_idx": 2,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 35,
+      "image_idx": 2,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 36,
+      "image_idx": 3,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 37,
+      "image_idx": 3,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 38,
+      "image_idx": 3,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 39,
+      "image_idx": 3,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 40,
+      "image_idx": 3,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 41,
+      "image_idx": 3,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 42,
+      "image_idx": 3,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 43,
+      "image_idx": 3,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 44,
+      "image_idx": 3,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 45,
+      "image_idx": 3,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 46,
+      "image_idx": 3,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 47,
+      "image_idx": 3,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 48,
+      "image_idx": 4,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 49,
+      "image_idx": 4,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 50,
+      "image_idx": 4,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 51,
+      "image_idx": 4,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 52,
+      "image_idx": 4,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 53,
+      "image_idx": 4,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 54,
+      "image_idx": 4,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 55,
+      "image_idx": 4,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 56,
+      "image_idx": 4,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 57,
+      "image_idx": 4,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 58,
+      "image_idx": 4,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 59,
+      "image_idx": 4,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 60,
+      "image_idx": 5,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 61,
+      "image_idx": 5,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 62,
+      "image_idx": 5,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 63,
+      "image_idx": 5,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 64,
+      "image_idx": 5,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 65,
+      "image_idx": 5,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 66,
+      "image_idx": 5,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 67,
+      "image_idx": 5,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 68,
+      "image_idx": 5,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 69,
+      "image_idx": 5,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 70,
+      "image_idx": 5,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 71,
+      "image_idx": 5,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 72,
+      "image_idx": 6,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 73,
+      "image_idx": 6,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 74,
+      "image_idx": 6,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 75,
+      "image_idx": 6,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 76,
+      "image_idx": 6,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 77,
+      "image_idx": 6,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 78,
+      "image_idx": 6,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 79,
+      "image_idx": 6,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 80,
+      "image_idx": 6,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 81,
+      "image_idx": 6,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 82,
+      "image_idx": 6,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 83,
+      "image_idx": 6,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 84,
+      "image_idx": 7,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 85,
+      "image_idx": 7,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 86,
+      "image_idx": 7,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 87,
+      "image_idx": 7,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 88,
+      "image_idx": 7,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 89,
+      "image_idx": 7,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 90,
+      "image_idx": 7,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 91,
+      "image_idx": 7,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 92,
+      "image_idx": 7,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 93,
+      "image_idx": 7,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 94,
+      "image_idx": 7,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 95,
+      "image_idx": 7,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 96,
+      "image_idx": 8,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 97,
+      "image_idx": 8,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 98,
+      "image_idx": 8,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 99,
+      "image_idx": 8,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 100,
+      "image_idx": 8,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 101,
+      "image_idx": 8,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 102,
+      "image_idx": 8,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 103,
+      "image_idx": 8,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 104,
+      "image_idx": 8,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 105,
+      "image_idx": 8,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 106,
+      "image_idx": 8,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 107,
+      "image_idx": 8,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 108,
+      "image_idx": 9,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 109,
+      "image_idx": 9,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 110,
+      "image_idx": 9,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 111,
+      "image_idx": 9,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 112,
+      "image_idx": 9,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 113,
+      "image_idx": 9,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 114,
+      "image_idx": 9,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 115,
+      "image_idx": 9,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 116,
+      "image_idx": 9,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 117,
+      "image_idx": 9,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 118,
+      "image_idx": 9,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 119,
+      "image_idx": 9,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 120,
+      "image_idx": 10,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 121,
+      "image_idx": 10,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 122,
+      "image_idx": 10,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 123,
+      "image_idx": 10,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 124,
+      "image_idx": 10,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 125,
+      "image_idx": 10,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 126,
+      "image_idx": 10,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 127,
+      "image_idx": 10,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 128,
+      "image_idx": 10,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 129,
+      "image_idx": 10,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 130,
+      "image_idx": 10,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 131,
+      "image_idx": 10,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 132,
+      "image_idx": 11,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 133,
+      "image_idx": 11,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 134,
+      "image_idx": 11,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 135,
+      "image_idx": 11,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 136,
+      "image_idx": 11,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 137,
+      "image_idx": 11,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 138,
+      "image_idx": 11,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 139,
+      "image_idx": 11,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 140,
+      "image_idx": 11,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 141,
+      "image_idx": 11,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 142,
+      "image_idx": 11,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 143,
+      "image_idx": 11,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 144,
+      "image_idx": 12,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 145,
+      "image_idx": 12,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 146,
+      "image_idx": 12,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 147,
+      "image_idx": 12,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 148,
+      "image_idx": 12,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 149,
+      "image_idx": 12,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 150,
+      "image_idx": 12,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 151,
+      "image_idx": 12,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 152,
+      "image_idx": 12,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 153,
+      "image_idx": 12,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 154,
+      "image_idx": 12,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 155,
+      "image_idx": 12,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 156,
+      "image_idx": 13,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 157,
+      "image_idx": 13,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 158,
+      "image_idx": 13,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 159,
+      "image_idx": 13,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 160,
+      "image_idx": 13,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 161,
+      "image_idx": 13,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 162,
+      "image_idx": 13,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 163,
+      "image_idx": 13,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 164,
+      "image_idx": 13,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 165,
+      "image_idx": 13,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 166,
+      "image_idx": 13,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 167,
+      "image_idx": 13,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 168,
+      "image_idx": 14,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 169,
+      "image_idx": 14,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 170,
+      "image_idx": 14,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 171,
+      "image_idx": 14,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 172,
+      "image_idx": 14,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 173,
+      "image_idx": 14,
+      "split": "train",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 174,
+      "image_idx": 14,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 175,
+      "image_idx": 14,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 176,
+      "image_idx": 14,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 177,
+      "image_idx": 14,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 178,
+      "image_idx": 14,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 179,
+      "image_idx": 14,
+      "split": "train",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 180,
+      "image_idx": 15,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 181,
+      "image_idx": 15,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 182,
+      "image_idx": 15,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 183,
+      "image_idx": 15,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 184,
+      "image_idx": 15,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 185,
+      "image_idx": 15,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 186,
+      "image_idx": 15,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 187,
+      "image_idx": 15,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 188,
+      "image_idx": 15,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 189,
+      "image_idx": 15,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 190,
+      "image_idx": 15,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 191,
+      "image_idx": 15,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 192,
+      "image_idx": 16,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 193,
+      "image_idx": 16,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 194,
+      "image_idx": 16,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 195,
+      "image_idx": 16,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 196,
+      "image_idx": 16,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 197,
+      "image_idx": 16,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 198,
+      "image_idx": 16,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 199,
+      "image_idx": 16,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 200,
+      "image_idx": 16,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 201,
+      "image_idx": 16,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 202,
+      "image_idx": 16,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 203,
+      "image_idx": 16,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 204,
+      "image_idx": 17,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 205,
+      "image_idx": 17,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 206,
+      "image_idx": 17,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 207,
+      "image_idx": 17,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 208,
+      "image_idx": 17,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 209,
+      "image_idx": 17,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 210,
+      "image_idx": 17,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 211,
+      "image_idx": 17,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 212,
+      "image_idx": 17,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 213,
+      "image_idx": 17,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 214,
+      "image_idx": 17,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 215,
+      "image_idx": 17,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 216,
+      "image_idx": 18,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 217,
+      "image_idx": 18,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 218,
+      "image_idx": 18,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 219,
+      "image_idx": 18,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 220,
+      "image_idx": 18,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 221,
+      "image_idx": 18,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "green",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 222,
+      "image_idx": 18,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 223,
+      "image_idx": 18,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 224,
+      "image_idx": 18,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 225,
+      "image_idx": 18,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 226,
+      "image_idx": 18,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 227,
+      "image_idx": 18,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 228,
+      "image_idx": 19,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 229,
+      "image_idx": 19,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 230,
+      "image_idx": 19,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 231,
+      "image_idx": 19,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 232,
+      "image_idx": 19,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 233,
+      "image_idx": 19,
+      "split": "val",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 234,
+      "image_idx": 19,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Fred",
+      "rate": 165
+    },
+    {
+      "feat_idx": 235,
+      "image_idx": 19,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Fred",
+      "rate": 185
+    },
+    {
+      "feat_idx": 236,
+      "image_idx": 19,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Kathy",
+      "rate": 165
+    },
+    {
+      "feat_idx": 237,
+      "image_idx": 19,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Kathy",
+      "rate": 185
+    },
+    {
+      "feat_idx": 238,
+      "image_idx": 19,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Junior",
+      "rate": 165
+    },
+    {
+      "feat_idx": 239,
+      "image_idx": 19,
+      "split": "val",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Junior",
+      "rate": 185
+    },
+    {
+      "feat_idx": 240,
+      "image_idx": 20,
+      "split": "test",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Daniel",
+      "rate": 165
+    },
+    {
+      "feat_idx": 241,
+      "image_idx": 20,
+      "split": "test",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Daniel",
+      "rate": 165
+    },
+    {
+      "feat_idx": 242,
+      "image_idx": 21,
+      "split": "test",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Daniel",
+      "rate": 165
+    },
+    {
+      "feat_idx": 243,
+      "image_idx": 21,
+      "split": "test",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "triangle",
+      "voice": "Daniel",
+      "rate": 165
+    },
+    {
+      "feat_idx": 244,
+      "image_idx": 22,
+      "split": "test",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "yellow",
+      "voice": "Daniel",
+      "rate": 165
+    },
+    {
+      "feat_idx": 245,
+      "image_idx": 22,
+      "split": "test",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Daniel",
+      "rate": 165
+    },
+    {
+      "feat_idx": 246,
+      "image_idx": 23,
+      "split": "test",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "red",
+      "voice": "Daniel",
+      "rate": 165
+    },
+    {
+      "feat_idx": 247,
+      "image_idx": 23,
+      "split": "test",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "square",
+      "voice": "Daniel",
+      "rate": 165
+    },
+    {
+      "feat_idx": 248,
+      "image_idx": 24,
+      "split": "test",
+      "question": "what colour is this",
+      "kind": "colour",
+      "answer": "blue",
+      "voice": "Daniel",
+      "rate": 165
+    },
+    {
+      "feat_idx": 249,
+      "image_idx": 24,
+      "split": "test",
+      "question": "what shape is this",
+      "kind": "shape",
+      "answer": "circle",
+      "voice": "Daniel",
+      "rate": 165
+    }
+  ],
+  "counts": {
+    "images": 25,
+    "unique_pairs": 50,
+    "rendered_question_clips": 250,
+    "rendered_answer_clips": 28,
+    "train_samples": 180,
+    "val_samples": 60,
+    "test_samples": 10
+  }
+}

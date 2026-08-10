@@ -12,12 +12,19 @@ open invitations, not things that can be constructed.
 from __future__ import annotations
 
 from brain_model.subsystems.motor.linear import LinearMotorSystem
+from brain_model.subsystems.motor.speech_decoder import SpeechDecoder
+from brain_model.subsystems.motor.speech_synth import SpeechSynthHead
 
 IMPLEMENTATIONS = [
     LinearMotorSystem,
 ]
 
+# SpeechDecoder and SpeechSynthHead are output heads, not MotorSystem
+# implementations, so they are exported but stay out of IMPLEMENTATIONS --
+# which enumerates things that can fill the motor slot.
 __all__ = [
     "LinearMotorSystem",
+    "SpeechDecoder",
+    "SpeechSynthHead",
     "IMPLEMENTATIONS",
 ]

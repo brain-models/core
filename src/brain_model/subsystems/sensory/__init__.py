@@ -18,12 +18,14 @@ from brain_model.subsystems.sensory.mlp_encoders import (
 )
 from brain_model.subsystems.sensory.cnn_encoder import VGGCNNEncoder
 from brain_model.subsystems.sensory.vit_encoder import SimpleViT
+from brain_model.subsystems.sensory.mel_spec import MelSpecAudioEncoder
 
 IMPLEMENTATIONS = [
     MLPVisionEncoder,
     VGGCNNEncoder,
     SimpleViT,
     MLPAudioEncoder,
+    MelSpecAudioEncoder,
     MLPSomatosensoryEncoder,
 ]
 
@@ -32,6 +34,7 @@ __all__ = [
     "VGGCNNEncoder",
     "SimpleViT",
     "MLPAudioEncoder",
+    "MelSpecAudioEncoder",
     "MLPSomatosensoryEncoder",
     "IMPLEMENTATIONS",
 ]
