@@ -12,12 +12,15 @@ open invitations, not things that can be constructed.
 from __future__ import annotations
 
 from brain_model.subsystems.basal_ganglia.softmax_competition import SoftmaxCompetitionBasalGanglia
+from brain_model.subsystems.basal_ganglia.actor_critic import ActorCriticBasalGanglia
 
 IMPLEMENTATIONS = [
     SoftmaxCompetitionBasalGanglia,
+    ActorCriticBasalGanglia,
 ]
 
 __all__ = [
     "SoftmaxCompetitionBasalGanglia",
+    "ActorCriticBasalGanglia",
     "IMPLEMENTATIONS",
 ]

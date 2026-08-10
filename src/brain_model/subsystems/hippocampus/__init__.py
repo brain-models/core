@@ -12,12 +12,18 @@ open invitations, not things that can be constructed.
 from __future__ import annotations
 
 from brain_model.subsystems.hippocampus.ring_buffer import RingBufferHippocampus
+from brain_model.subsystems.hippocampus.learned_key import LearnedKeyHippocampus
+from brain_model.subsystems.hippocampus.hopfield import HopfieldHippocampus
 
 IMPLEMENTATIONS = [
     RingBufferHippocampus,
+    LearnedKeyHippocampus,
+    HopfieldHippocampus,
 ]
 
 __all__ = [
     "RingBufferHippocampus",
+    "LearnedKeyHippocampus",
+    "HopfieldHippocampus",
     "IMPLEMENTATIONS",
 ]
