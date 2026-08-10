@@ -1,6 +1,6 @@
 {
   "benchmark": "vla_speech/pipeline_test_dummy",
-  "implementation": "dummy_tiny",
+  "implementation": "dummy_tiny__local-cpu",
   "metrics": {
     "asr_ceiling_all_voices": 0.8928571343421936,
     "asr_ceiling_target_voice": 0.8571428656578064,
@@ -13,8 +13,10 @@
     "train_exact_match": 0.8611111111111112,
     "train_fraction_of_ceiling": 1.004629619649531
   },
-  "notes": "STAGE 1 PIPELINE TEST -- 50 unique image/question pairs. Plumbing check only; the numbers carry no scientific weight. Speech I/O (mel audio encoder, ASR decoder) is pretrained on synthesised speech and frozen; the brain and the synthesis head train.",
+  "notes": "STAGE 1 PIPELINE TEST -- 50 unique image/question pairs. Plumbing check only; the numbers carry no scientific weight. Speech I/O (mel audio encoder, ASR decoder) is pretrained on synthesised speech and frozen; the brain and the synthesis head train. Trained on environment='local' device='cpu'; evaluated on device='cpu'.",
   "provenance": {
+    "device": "cpu",
+    "environment": "local",
     "parameter_count": 524014,
     "preparation": "dummy_tiny",
     "seed": 0,

@@ -80,6 +80,8 @@ def record(
     parameter_count: int | None = None,
     variants: tuple[str, ...] = (),
     notes: str = "",
+    environment: str | None = None,
+    device: str | None = None,
 ) -> BenchmarkResult:
     """Build a result with provenance filled in.
 
@@ -87,6 +89,13 @@ def record(
     the schema version automatically, which is the field most likely to be
     forgotten and the one that makes an old result interpretable after the
     contracts have moved on.
+
+    `environment` and `device` are free-form (e.g. "gcp_vertex", "cuda") --
+    this file does not know what environments or devices exist, only that a
+    result produced on different hardware is a different provenance and
+    should say so. A caller comparing runs across hardware should keep them
+    in separate result files rather than relying on this field alone; see
+    benchmarks/vla_speech/runtime.py for one convention that does this.
     """
     from brain_model.core.signals import SCHEMA_VERSION
 
@@ -101,6 +110,8 @@ def record(
             "parameter_count": parameter_count,
             "signal_schema_version": SCHEMA_VERSION,
             "variants": list(variants),
+            "environment": environment,
+            "device": device,
         },
         notes=notes,
     )

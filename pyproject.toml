@@ -15,6 +15,9 @@ dependencies = ["torch>=2.0"]
 # Heavy-dependency subsystem implementations live in their own packages
 # (see CONTRIBUTING.md); extras are for optional deps of in-tree code.
 dev = ["pytest>=7.0"]
+# Only needed to SUBMIT a benchmarks/vla_speech/gcp job, never to run the
+# pipeline itself -- see benchmarks/vla_speech/gcp/README.md.
+gcp = ["google-cloud-aiplatform>=1.38", "build>=1.0"]
 
 [project.urls]
 Homepage = "https://github.com/brain-models/core"

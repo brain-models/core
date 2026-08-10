@@ -1,0 +1,54 @@
+"""
+Where a run happens, kept separate from what the run is.
+
+`Config` (pipeline_test_dummy/config.py) describes an experiment: dataset
+size, model dimensions, training hyperparameters. None of that changes
+between a laptop and a GCP GPU. What *does* change is captured here instead,
+so a training script never has to know whether it was launched by hand, by
+a plain GCP VM, or by a Vertex AI custom job -- it only asks two questions,
+`--device` (what hardware to use right now) and `--env` (what to call this
+run), and both have this module's defaults if the caller does not care.
+
+Kept separate on purpose: you can train on a GCP GPU and evaluate the
+resulting checkpoint on a laptop CPU. The training run's `--env` is what
+tags the checkpoint and result files; `--device` at evaluation time only
+controls what hardware evaluation itself uses, and does not change which
+files are read or written.
+"""
+from __future__ import annotations
+
+import torch
+
+ENVIRONMENTS = ("local", "gcp_vm", "gcp_vertex")
+
+
+def resolve_device(name: str = "auto") -> torch.device:
+    """"auto" prefers CUDA, then Apple Silicon MPS, then CPU."""
+    if name == "auto":
+        if torch.cuda.is_available():
+            return torch.device("cuda")
+        if torch.backends.mps.is_available():
+            return torch.device("mps")
+        return torch.device("cpu")
+    return torch.device(name)
+
+
+def run_tag(environment: str, device: torch.device) -> str:
+    """The string that keeps runs from different places from colliding.
+
+    Used as a suffix on checkpoint filenames, result-file implementation
+    names, and training-history filenames -- anywhere two runs of the same
+    Config, from different places, would otherwise overwrite each other.
+    """
+    if environment not in ENVIRONMENTS:
+        raise ValueError(f"unknown environment {environment!r}, expected one of {ENVIRONMENTS}")
+    return f"{environment}-{device.type}"
+
+
+def add_runtime_args(parser) -> None:
+    """Shared --device / --env flags for train.py and evaluate.py."""
+    parser.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda", "mps"],
+                         help="hardware for this process; independent of --env")
+    parser.add_argument("--env", default="local", choices=list(ENVIRONMENTS),
+                         help="which run this is, for tagging checkpoints/results -- "
+                              "not necessarily where this process is running")

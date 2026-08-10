@@ -4,10 +4,12 @@
     "asr_ceiling_all_voices": 0.8928571343421936,
     "asr_ceiling_augmented": 0.8910714387893677,
     "audio_encoder_question_acc": 1.0,
+    "environment": "local",
+    "device": "cpu",
     "best_epoch": 371,
     "best_val_loss": 0.08729761838912964,
     "best_val_acc": 0.8999999761581421,
-    "train_seconds": 55.7,
+    "train_seconds": 55.8,
     "trainable_params": 524014,
     "parameter_report": {
       "sensory.visual": 21472,
@@ -25,7 +27,7 @@
       "[frozen] sensory.auditory": 8928,
       "[frozen] asr_decoder": 13511
     },
-    "checkpoint": "/Users/arvindsaraf/Lab/brain-models/core/benchmarks/vla_speech/pipeline_test_dummy/checkpoints/dummy_tiny.pt"
+    "checkpoint": "/Users/arvindsaraf/Lab/brain-models/core/benchmarks/vla_speech/pipeline_test_dummy/checkpoints/dummy_tiny__local-cpu.pt"
   },
   "history": [
     {

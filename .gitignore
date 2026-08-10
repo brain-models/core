@@ -9,3 +9,10 @@ __pycache__/
 benchmarks/vla_speech/**/data/wav/
 benchmarks/vla_speech/**/checkpoints/
 benchmarks/vla_speech/**/results/audio_samples/
+
+# GCP: never commit credentials or environment-specific config.
+**/service-account*.json
+**/*-key.json
+**/gcp-credentials*
+.env
+benchmarks/vla_speech/gcp/*.env

@@ -170,7 +170,9 @@ was considered as the fix (see the module's docstring for the reasoning)
 but the diagnosis above showed the one-shot decoder was undersized, not
 structurally incapable -- the cheaper fix was tried first and was enough.
 
-<!-- GENERATED:BEGIN -- written by evaluate.py --write-readme; do not edit by hand -->
+<!-- GENERATED:BEGIN -- written by evaluate.py --write-readme (run=local-cpu); do not edit by hand -->
+
+_Numbers below are from run `local-cpu`. Other environments' results are in `results/*__<run>.json` -- see [../README.md#comparing-environments](../README.md#comparing-environments)._
 
 ### Dataset size
 

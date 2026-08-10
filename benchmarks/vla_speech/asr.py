@@ -63,9 +63,16 @@ class MelASRDecoder(nn.Module):
 
 
 def _augment(mel: torch.Tensor, generator: torch.Generator) -> torch.Tensor:
-    """Noise plus a small time shift, so a 28-clip set does not memorise."""
-    noise = torch.randn(mel.shape, generator=generator) * 0.15
-    shift = int(torch.randint(-3, 4, (1,), generator=generator).item())
+    """Noise plus a small time shift, so a 28-clip set does not memorise.
+
+    `generator` must live on the same device as `mel` -- torch requires a
+    generator-based RNG call's generator and output tensor to match devices,
+    so a CPU generator against a CUDA `mel` raises rather than silently
+    running on the wrong device. Callers build the generator with
+    `torch.Generator(device=mel.device)`.
+    """
+    noise = torch.randn(mel.shape, generator=generator, device=mel.device) * 0.15
+    shift = int(torch.randint(-3, 4, (1,), generator=generator, device=mel.device).item())
     return torch.roll(mel + noise, shifts=shift, dims=-1)
 
 
@@ -74,10 +81,15 @@ def pretrain_asr(
     hidden: int = 64, epochs: int = 300, lr: float = 1e-3, seed: int = 0,
     target_voice_rows: list[int] | None = None,
 ) -> tuple[MelASRDecoder, dict[str, float]]:
-    """Fit the decoder on real synthesised answer audio, then freeze it."""
+    """Fit the decoder on real synthesised answer audio, then freeze it.
+
+    `mel`/`labels` are expected to already be on the target device -- moving
+    them is the caller's responsibility (see runtime.py), matching how the
+    rest of this pipeline handles device placement.
+    """
     torch.manual_seed(seed)
-    gen = torch.Generator().manual_seed(seed)
-    model = MelASRDecoder(mel.shape[1], mel.shape[2], n_answers, hidden)
+    gen = torch.Generator(device=mel.device).manual_seed(seed)
+    model = MelASRDecoder(mel.shape[1], mel.shape[2], n_answers, hidden).to(mel.device)
     opt = torch.optim.Adam(model.parameters(), lr=lr)
     loss_fn = nn.CrossEntropyLoss()
 
@@ -130,12 +142,16 @@ def pretrain_audio_encoder(
 ) -> dict[str, float]:
     """Train `encoder` to identify the question across voices, then freeze it.
 
-    Mutates `encoder` in place and discards the classification head -- only
-    the voice-invariant representation is wanted.
+    Mutates `encoder` in place (moving it to `mel`'s device) and discards the
+    classification head -- only the voice-invariant representation is wanted.
+    `question_idx` is moved to `mel`'s device; `mel` itself is the caller's
+    responsibility, as elsewhere in this file.
     """
     torch.manual_seed(seed)
-    gen = torch.Generator().manual_seed(seed)
-    head = _QuestionHead(encoder.embed_dim, n_questions)
+    encoder.to(mel.device)
+    question_idx = question_idx.to(mel.device)
+    gen = torch.Generator(device=mel.device).manual_seed(seed)
+    head = _QuestionHead(encoder.embed_dim, n_questions).to(mel.device)
     opt = torch.optim.Adam(
         list(encoder.parameters()) + list(head.parameters()), lr=lr
     )

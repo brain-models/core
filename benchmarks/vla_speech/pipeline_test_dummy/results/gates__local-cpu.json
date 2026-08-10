@@ -16,6 +16,8 @@
     "text_dependency_gate": "PASS -- shuffling the spoken question hurts",
     "above_majority_gate": "PASS -- beats answering with the most common word"
   },
+  "environment": "local",
+  "device": "cpu",
   "parameter_report": {
     "sensory.visual": 21472,
     "sensory.somatosensory": 1664,

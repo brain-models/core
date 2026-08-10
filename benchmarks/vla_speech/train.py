@@ -14,26 +14,42 @@ What this fixes relative to the original demo, concretely:
 * the speech latent is not detached
 * one fixed dataset with real splits, instead of freshly-random batches
 * the head is checkpointed, so evaluation scores the model that was trained
+
+Runs unmodified on CPU, CUDA, or Apple Silicon MPS -- see runtime.py. This
+file has no GCP-specific code and imports nothing cloud-related; a GCP job
+just runs this same command with `--env gcp_vertex --device cuda`. See
+benchmarks/vla_speech/gcp/ for the (separate, optional) submission tooling.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import time
-from pathlib import Path
 
 import torch
 import torch.nn as nn
 
 from benchmarks.vla_speech.asr import pretrain_asr, pretrain_audio_encoder
-from benchmarks.vla_speech.dataset import load
+from benchmarks.vla_speech.dataset import Split, load
 from benchmarks.vla_speech.model import VLASpeechModel
 from benchmarks.vla_speech.pipeline_test_dummy.config import CONFIG, QUESTIONS
+from benchmarks.vla_speech.runtime import add_runtime_args, resolve_device, run_tag
 
 
-def build_frozen_apparatus(cfg, manifest, splits) -> tuple[nn.Module, dict[str, float]]:
+def _to_device(split: Split, device: torch.device) -> Split:
+    return Split(
+        images=split.images.to(device), mel=split.mel.to(device),
+        answer_idx=split.answer_idx.to(device), answer_mel=split.answer_mel.to(device),
+        meta=split.meta,
+    )
+
+
+def build_frozen_apparatus(
+    cfg, manifest, splits, device: torch.device
+) -> tuple[nn.Module, dict[str, float]]:
     """Pretrain and freeze the ASR decoder and the audio encoder."""
     asr_mel, asr_label = manifest["_asr"]
+    asr_mel, asr_label = asr_mel.to(device), asr_label.to(device)
     # Answer clips were written answer-major (for answer: for voice: ...), so
     # the target voice's rows are a fixed stride through the stack.
     voices = manifest["voices_train"] + [manifest["voice_heldout"]]
@@ -45,21 +61,28 @@ def build_frozen_apparatus(cfg, manifest, splits) -> tuple[nn.Module, dict[str, 
         target_voice_rows=target_rows,
     )
 
-    model = VLASpeechModel(cfg, asr=asr)
+    model = VLASpeechModel(cfg, asr=asr).to(device)
     q_list = list(QUESTIONS)
-    train = splits["train"]
-    q_idx = torch.tensor([q_list.index(r["question"]) for r in train.meta])
+    train_split = splits["train"]
+    q_idx = torch.tensor([q_list.index(r["question"]) for r in train_split.meta])
     enc_stats = pretrain_audio_encoder(
-        model.audio_encoder, train.mel, q_idx,
+        model.audio_encoder, train_split.mel, q_idx,
         n_questions=len(q_list), epochs=cfg.enc_pretrain_epochs, seed=cfg.seed,
     )
     return model, {**ceilings, **enc_stats}
 
 
-def train(cfg=CONFIG, verbose: bool = True) -> dict:
+def train(
+    cfg=CONFIG, verbose: bool = True,
+    device: torch.device | None = None, environment: str = "local",
+) -> dict:
+    device = device or resolve_device("auto")
+    tag = run_tag(environment, device)
+
     torch.manual_seed(cfg.seed)
     splits, manifest = load(cfg)
-    model, apparatus = build_frozen_apparatus(cfg, manifest, splits)
+    splits = {name: _to_device(s, device) for name, s in splits.items()}
+    model, apparatus = build_frozen_apparatus(cfg, manifest, splits, device)
 
     trainable = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.Adam(trainable, lr=cfg.lr)
@@ -71,13 +94,13 @@ def train(cfg=CONFIG, verbose: bool = True) -> dict:
     # before the point where the audio actually becomes decodable.
     best = {"val_acc": -1.0, "val_loss": float("inf"), "epoch": -1}
     cfg.ckpt_dir.mkdir(parents=True, exist_ok=True)
-    ckpt_path = cfg.ckpt_dir / f"{cfg.name}.pt"
+    ckpt_path = cfg.ckpt_dir / f"{cfg.name}__{tag}.pt"
     history: list[dict] = []
     started = time.time()
 
     for epoch in range(cfg.epochs):
         model.train()
-        order = torch.randperm(len(tr))
+        order = torch.randperm(len(tr), device=device)
         epoch_loss = 0.0
         for start in range(0, len(tr), cfg.batch_size):
             sel = order[start:start + cfg.batch_size]
@@ -107,6 +130,7 @@ def train(cfg=CONFIG, verbose: bool = True) -> dict:
             torch.save({
                 "model": model.state_dict(), "config_name": cfg.name,
                 "epoch": epoch, "apparatus": apparatus,
+                "environment": environment, "device": device.type,
             }, ckpt_path)
 
         if verbose and (epoch % 50 == 0 or epoch == cfg.epochs - 1):
@@ -116,6 +140,7 @@ def train(cfg=CONFIG, verbose: bool = True) -> dict:
     elapsed = time.time() - started
     summary = {
         **apparatus,
+        "environment": environment, "device": device.type,
         "best_epoch": best["epoch"], "best_val_loss": best["val_loss"],
         "best_val_acc": best.get("val_acc"),
         "train_seconds": round(elapsed, 1),
@@ -124,11 +149,12 @@ def train(cfg=CONFIG, verbose: bool = True) -> dict:
         "checkpoint": str(ckpt_path),
     }
     cfg.results_dir.mkdir(parents=True, exist_ok=True)
-    (cfg.results_dir / "train_history.json").write_text(
+    (cfg.results_dir / f"train_history__{tag}.json").write_text(
         json.dumps({"summary": summary, "history": history}, indent=2) + "\n"
     )
     if verbose:
-        print(f"\nfrozen apparatus: {apparatus}")
+        print(f"\nenvironment={environment} device={device}")
+        print(f"frozen apparatus: {apparatus}")
         print(f"best val at epoch {best['epoch']} "
               f"(acc={best['val_acc']:.2f}, l1={best['val_loss']:.4f}) "
               f"in {elapsed:.1f}s -> {ckpt_path}")
@@ -141,13 +167,14 @@ def main() -> None:
     ap.add_argument("--epochs", type=int, default=None)
     ap.add_argument("--aux", type=float, default=None,
                     help="weight on the decodability CE through the frozen ASR")
+    add_runtime_args(ap)
     args = ap.parse_args()
     cfg = CONFIG
     if args.epochs is not None:
         cfg.epochs = args.epochs
     if args.aux is not None:
         cfg.aux_text_weight = args.aux
-    train(cfg)
+    train(cfg, device=resolve_device(args.device), environment=args.env)
 
 
 if __name__ == "__main__":
