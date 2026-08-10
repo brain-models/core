@@ -60,12 +60,22 @@ def train(
         model.train()
         order = torch.randperm(len(tr), device=device)
         epoch_loss = 0.0
+        grad_norm_sum, grad_norm_max = 0.0, 0.0
+        n_batches = 0
         for start in range(0, len(tr), cfg.batch_size):
             sel = order[start:start + cfg.batch_size]
             opt.zero_grad(set_to_none=True)
             logits = model(tr.images[sel], tr.tokens[sel])
             loss = ce(logits, tr.answer_idx[sel])
             loss.backward()
+            # Clipped, logged, not just clipped: the pre-clip norm is what
+            # would show a spike right before a collapse like the one
+            # documented in README.md -- clipping alone would hide that
+            # signal by construction (the post-clip norm is capped by design).
+            grad_norm = torch.nn.utils.clip_grad_norm_(trainable, cfg.grad_clip_norm).item()
+            grad_norm_sum += grad_norm
+            grad_norm_max = max(grad_norm_max, grad_norm)
+            n_batches += 1
             opt.step()
             epoch_loss += loss.item() * len(sel)
         epoch_loss /= len(tr)
@@ -78,7 +88,9 @@ def train(
         val_loss = ce(val_logits, va.answer_idx).item()
         val_acc = (val_logits.argmax(-1) == va.answer_idx).float().mean().item()
         history.append({"epoch": epoch, "train_loss": epoch_loss,
-                        "val_loss": val_loss, "val_acc": val_acc})
+                        "val_loss": val_loss, "val_acc": val_acc,
+                        "grad_norm_mean": grad_norm_sum / n_batches,
+                        "grad_norm_max": grad_norm_max})
 
         # Select on accuracy, not loss -- stage 1's README documents why
         # this matters (a lower-loss checkpoint can still be a worse
@@ -96,7 +108,8 @@ def train(
 
         if verbose and (epoch % 10 == 0 or epoch == cfg.epochs - 1):
             print(f"epoch {epoch:4d}  train_ce={epoch_loss:.4f}  "
-                  f"val_ce={val_loss:.4f}  val_acc={val_acc:.2f}")
+                  f"val_ce={val_loss:.4f}  val_acc={val_acc:.2f}  "
+                  f"grad_norm(mean/max)={grad_norm_sum / n_batches:.2f}/{grad_norm_max:.2f}")
 
     elapsed = time.time() - started
     summary = {

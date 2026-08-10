@@ -97,6 +97,11 @@ class Config:
     epochs: int = 60
     batch_size: int = 16
     lr: float = 1e-3
+    # No clipping is what let the full 4000-scene run collapse to the
+    # majority baseline after epoch ~20 (see scale_stage3/README.md's
+    # "Training collapsed after epoch 17") -- 1.0 is a conventional
+    # starting value, not yet tuned for this model.
+    grad_clip_norm: float = 1.0
 
     # --- paths ---
     data_dir: Path = field(default_factory=lambda: HERE / "data")
