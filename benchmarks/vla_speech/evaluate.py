@@ -42,7 +42,7 @@ from benchmarks.vla_speech.audio import griffin_lim, write_wav
 from benchmarks.vla_speech.dataset import Split, load
 from benchmarks.vla_speech.model import VLASpeechModel
 from benchmarks.vla_speech.pipeline_test_dummy.config import CONFIG
-from benchmarks.vla_speech.runtime import add_runtime_args, resolve_device, run_tag
+from benchmarks.vla_speech.runtime import add_runtime_args, resolve_device, run_tag, seed_everything
 from brain_model.evaluation.speech import simple_text_metrics
 
 
@@ -102,7 +102,7 @@ def evaluate(
     train_device = train_device or device
     tag = run_tag(environment, train_device)
 
-    torch.manual_seed(cfg.seed)
+    seed_everything(cfg.seed)
     splits, manifest = load(cfg)
     splits = {name: _to_device(s, device) for name, s in splits.items()}
     answers = manifest["answers"]

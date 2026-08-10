@@ -33,7 +33,7 @@ from benchmarks.vla_speech.asr import pretrain_asr, pretrain_audio_encoder
 from benchmarks.vla_speech.dataset import Split, load
 from benchmarks.vla_speech.model import VLASpeechModel
 from benchmarks.vla_speech.pipeline_test_dummy.config import CONFIG, QUESTIONS
-from benchmarks.vla_speech.runtime import add_runtime_args, resolve_device, run_tag
+from benchmarks.vla_speech.runtime import add_runtime_args, resolve_device, run_tag, seed_everything
 
 
 def _to_device(split: Split, device: torch.device) -> Split:
@@ -79,7 +79,7 @@ def train(
     device = device or resolve_device("auto")
     tag = run_tag(environment, device)
 
-    torch.manual_seed(cfg.seed)
+    seed_everything(cfg.seed)
     splits, manifest = load(cfg)
     splits = {name: _to_device(s, device) for name, s in splits.items()}
     model, apparatus = build_frozen_apparatus(cfg, manifest, splits, device)
