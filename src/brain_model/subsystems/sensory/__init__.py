@@ -19,6 +19,8 @@ from brain_model.subsystems.sensory.mlp_encoders import (
 from brain_model.subsystems.sensory.cnn_encoder import VGGCNNEncoder
 from brain_model.subsystems.sensory.vit_encoder import SimpleViT
 from brain_model.subsystems.sensory.mel_spec import MelSpecAudioEncoder
+from brain_model.subsystems.sensory.dinov2_encoder import DINOv2FrozenEncoder
+from brain_model.subsystems.sensory.text_encoder import GRUTextEncoder
 
 IMPLEMENTATIONS = [
     MLPVisionEncoder,
@@ -27,8 +29,13 @@ IMPLEMENTATIONS = [
     MLPAudioEncoder,
     MelSpecAudioEncoder,
     MLPSomatosensoryEncoder,
+    GRUTextEncoder,
 ]
 
+# DINOv2FrozenEncoder stays out of IMPLEMENTATIONS: constructing it without
+# an injected `backbone` makes a network call (torch.hub), unlike every
+# other entry here which is instantiable offline -- same spirit as stubs
+# staying listed-but-excluded (see module docstring), for a different reason.
 __all__ = [
     "MLPVisionEncoder",
     "VGGCNNEncoder",
@@ -36,5 +43,7 @@ __all__ = [
     "MLPAudioEncoder",
     "MelSpecAudioEncoder",
     "MLPSomatosensoryEncoder",
+    "DINOv2FrozenEncoder",
+    "GRUTextEncoder",
     "IMPLEMENTATIONS",
 ]

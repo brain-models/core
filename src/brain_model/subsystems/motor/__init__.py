@@ -14,17 +14,19 @@ from __future__ import annotations
 from brain_model.subsystems.motor.linear import LinearMotorSystem
 from brain_model.subsystems.motor.speech_decoder import SpeechDecoder
 from brain_model.subsystems.motor.speech_synth import SpeechSynthHead
+from brain_model.subsystems.motor.text_decoder import TextAnswerHead
 
 IMPLEMENTATIONS = [
     LinearMotorSystem,
 ]
 
-# SpeechDecoder and SpeechSynthHead are output heads, not MotorSystem
-# implementations, so they are exported but stay out of IMPLEMENTATIONS --
-# which enumerates things that can fill the motor slot.
+# SpeechDecoder, SpeechSynthHead and TextAnswerHead are output heads, not
+# MotorSystem implementations, so they are exported but stay out of
+# IMPLEMENTATIONS -- which enumerates things that can fill the motor slot.
 __all__ = [
     "LinearMotorSystem",
     "SpeechDecoder",
     "SpeechSynthHead",
+    "TextAnswerHead",
     "IMPLEMENTATIONS",
 ]

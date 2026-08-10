@@ -1,0 +1,120 @@
+{
+  "summary": {
+    "environment": "local",
+    "device": "cpu",
+    "best_epoch": 9,
+    "best_val_loss": 1.27870512008667,
+    "best_val_acc": 0.5555555820465088,
+    "train_seconds": 11.5,
+    "trainable_params": 13840707,
+    "parameter_report": {
+      "sensory.instruction": 109120,
+      "sensory.somatosensory": 9056,
+      "thalamus": 49164,
+      "amygdala": 24707,
+      "neuromodulation": 4816,
+      "hippocampus": 1181184,
+      "posterior_cortex": 11932800,
+      "prefrontal": 259878,
+      "basal_ganglia": 16513,
+      "cerebellum": 70025,
+      "motor": 65792,
+      "motor.answer_head": 19092,
+      "[frozen] sensory.visual.dinov2_backbone": 22056576,
+      "sensory.visual.readout": 98560
+    },
+    "checkpoint": "/Users/arvindsaraf/Lab/brain-models/core/benchmarks/vla_speech/scale_stage3/checkpoints/scale_stage3__local-cpu.pt"
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 2.693606967017764,
+      "val_loss": 2.5881803035736084,
+      "val_acc": 0.03703703731298447
+    },
+    {
+      "epoch": 1,
+      "train_loss": 2.281063303114876,
+      "val_loss": 2.2775042057037354,
+      "val_acc": 0.29629629850387573
+    },
+    {
+      "epoch": 2,
+      "train_loss": 2.2086785558670288,
+      "val_loss": 2.3754162788391113,
+      "val_acc": 0.29629629850387573
+    },
+    {
+      "epoch": 3,
+      "train_loss": 2.1404542355310348,
+      "val_loss": 2.2551686763763428,
+      "val_acc": 0.29629629850387573
+    },
+    {
+      "epoch": 4,
+      "train_loss": 2.1378976466163757,
+      "val_loss": 2.2582156658172607,
+      "val_acc": 0.29629629850387573
+    },
+    {
+      "epoch": 5,
+      "train_loss": 2.021420819418771,
+      "val_loss": 2.0360324382781982,
+      "val_acc": 0.29629629850387573
+    },
+    {
+      "epoch": 6,
+      "train_loss": 2.0099929249475874,
+      "val_loss": 1.991041660308838,
+      "val_acc": 0.18518517911434174
+    },
+    {
+      "epoch": 7,
+      "train_loss": 1.8690808557328724,
+      "val_loss": 1.8278632164001465,
+      "val_acc": 0.37037035822868347
+    },
+    {
+      "epoch": 8,
+      "train_loss": 1.5688348516585335,
+      "val_loss": 1.5583516359329224,
+      "val_acc": 0.5555555820465088
+    },
+    {
+      "epoch": 9,
+      "train_loss": 1.286708184650966,
+      "val_loss": 1.27870512008667,
+      "val_acc": 0.5555555820465088
+    },
+    {
+      "epoch": 10,
+      "train_loss": 1.2193964644083901,
+      "val_loss": 1.4353266954421997,
+      "val_acc": 0.5185185074806213
+    },
+    {
+      "epoch": 11,
+      "train_loss": 1.1158029399220906,
+      "val_loss": 1.4224696159362793,
+      "val_acc": 0.3333333432674408
+    },
+    {
+      "epoch": 12,
+      "train_loss": 1.1418628957536485,
+      "val_loss": 1.1442742347717285,
+      "val_acc": 0.5185185074806213
+    },
+    {
+      "epoch": 13,
+      "train_loss": 1.0759965834163485,
+      "val_loss": 1.10481858253479,
+      "val_acc": 0.5185185074806213
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.99077460311708,
+      "val_loss": 1.149503231048584,
+      "val_acc": 0.5185185074806213
+    }
+  ]
+}

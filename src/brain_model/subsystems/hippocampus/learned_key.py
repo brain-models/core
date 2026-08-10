@@ -104,7 +104,15 @@ class LearnedKeyHippocampus(HippocampusSystem):
                 retrieved=torch.zeros(b, self.episode_dim, device=query_state.device),
                 similarity=torch.zeros(b, self.top_k, device=query_state.device),
             )
-        store = self.memory[: self._filled]  # (M, D)
+        # .clone(), not a bare slice: `store` participates in this step's
+        # autograd graph (via key_proj below), and `write()` mutates
+        # `self.memory` in place later in the *same* step (see
+        # FeedforwardLoopBrain.step) -- without the clone, backward() sees a
+        # buffer whose version has moved past what the graph was saved
+        # against and raises. RingBufferHippocampus never hits this because
+        # its retrieval path is untrained (no gradient flows through
+        # `store`), so nothing needed the version to be stable.
+        store = self.memory[: self._filled].clone()  # (M, D)
 
         q = self.query_proj(query_state)          # (B, K) -- the learned addition
         k = self.key_proj(store)                  # (M, K)

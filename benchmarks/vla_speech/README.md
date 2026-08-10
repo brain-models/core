@@ -1,19 +1,37 @@
 # VLA speech pipeline
 
-Image + spoken question → brain → generated speech → (frozen decoder) →
-text answer. One pipeline, three stages of scale:
+Stages 1/2: image + spoken question → brain → generated speech → (frozen
+decoder) → text answer. Stage 3 changes the *task* on purpose -- see
+below.
 
-| Stage | Dataset | Purpose | Folder |
-|---|---|---|---|
-| 1 | 50 unique pairs, synthetic | prove the wiring works, on a laptop CPU | `pipeline_test_dummy/` |
-| 2 | same as stage 1 | prove the *same* code runs unmodified on a GCP GPU | this pipeline + `gcp/` |
-| 3 | large real dataset | a run sized to train in ~12h on GPU | not yet built |
+| Stage | Task | Dataset | Purpose | Folder |
+|---|---|---|---|---|
+| 1 | image + spoken question -> speech -> text | 50 unique pairs, synthetic | prove the wiring works, on a laptop CPU | `pipeline_test_dummy/` |
+| 2 | same as stage 1 | same as stage 1 | prove the *same* code runs unmodified on a GCP GPU | this pipeline + `gcp/` |
+| 3 | image + **text** question -> **text** answer | locally generated CLEVR-style compositional VQA | a run sized to train in ~5-6h on one L4 GPU | `scale_stage3/` |
 
 Stage 2 is deliberately not a new dataset or a new model -- it is the
 stage-1 pipeline, unchanged, graduated onto different hardware. That is
 the point: if the code needs to change to run on a GPU, something in the
 device handling was wrong, and it is better to find that out on a config
 still small enough to debug on a laptop.
+
+**Stage 3 deliberately changes the task**, unlike stage 2. A from-scratch
+action-output VLA (image + text -> continuous/discretized robot actions,
+matching Octo/RT-1) would need a simulator or robot to measure online
+success rate -- infrastructure this project does not have -- and offline
+action-error alone was judged a weaker signal for what this project
+actually studies (does a structured, subsystem-decomposed brain do
+something a monolith wouldn't) than a task with a complete evaluation
+story available immediately. Image + text -> **text** keeps stage 1's
+exact-match/ablation-gate evaluation machinery applicable unchanged, so
+stage 3 can scale every *component* (frozen DINOv2 vision, a 10-20M-param
+GRU/RSSM world model, `LearnedKeyHippocampus`, `ActorCriticBasalGanglia`,
+`MixtureOfExpertsCerebellum`) without also having to build a new evaluation
+methodology from nothing. See `scale_stage3/README.md` for the full
+reasoning and current status. `gcp/` is shared, parameterized
+infrastructure used by both `pipeline_test_dummy/` and `scale_stage3/` --
+not stage-1-specific despite its origin there.
 
 ## Files
 
