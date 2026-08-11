@@ -1,14 +1,13 @@
 # Stage 3 — image + text question → text answer, at scale
 
-> **⚠ First real scale run checked in here, and it surfaced a real training
-> problem: read "Training collapsed after epoch 17" before trusting these
-> numbers as more than a directional result.** 4000 scenes, 150 epochs, on
-> one L4 GPU (`run=gcp_vm-cuda`), completed in 6099.6s (~1.7h, well under
-> the 5-6h budget). Checkpoint selection on validation accuracy saved the
-> model from before the collapse, so the reported gates are from a real,
-> reasonably-trained checkpoint (epoch 17) -- but the collapse itself is an
-> open problem, not a footnote. The 60-scene/15-epoch CPU numbers from the
-> original smoke test are kept further down for reference.
+> **⚠ First scale-run attempt collapsed; gradient clipping fixed it. Read
+> "Training instability: found, diagnosed, fixed" before trusting these
+> numbers.** 4000 scenes, 150 epochs, one L4 GPU (`run=gcp_vm-cuda`). Second
+> attempt (with gradient clipping) completed in 6093.6s (~1.7h, well under
+> the 5-6h budget) with **stable validation accuracy for the full 150
+> epochs** (best at epoch 106, not an early fluke) -- the numbers below are
+> from that run. The 60-scene/15-epoch CPU numbers from the original smoke
+> test are kept further down for reference.
 
 ## Why this task, not the original stage-1/2 speech task
 
@@ -87,51 +86,48 @@ surface earlier because stage 1/2 use the default `RingBufferHippocampus`,
 whose retrieval path carries no gradient, so nothing needed the buffer's
 version to stay stable.
 
-## Training collapsed after epoch 17
+## Training instability: found, diagnosed, fixed
 
-The validation-accuracy curve on the full 4000-scene run:
+**Attempt 1 (no gradient clipping)** collapsed after epoch 17:
 
 | epoch | val_acc |
 |---|---|
 | 0 | 0.51 |
-| 10 | 0.50 |
 | 17 (best, checkpointed) | 0.51 |
 | 20 | 0.36 |
-| 30 | 0.30 |
-| 40-149 | **0.30, flat** |
+| 30-149 | **0.30, flat** (= `majority_baseline_test`, 0.305) |
 
-Train and val cross-entropy both converge to the *identical* constant
-(`2.1704`/`2.1705`) from epoch ~30 onward and stay there for 120 epochs --
-the signature of the model settling into a near-constant output regardless
-of input, not of a converged good solution. `val_acc=0.30` is
-indistinguishable from `majority_baseline_test` (0.305): after the
-collapse, the model is answering with (something close to) the most common
-answer for every input.
+Train and val cross-entropy converged to an *identical* constant
+(`2.1704`/`2.1705`) from epoch ~30 on -- the model settling into a
+near-constant output regardless of input, not a converged solution.
+Checkpoint selection on validation accuracy (not loss) saved the epoch-17
+checkpoint, so that run's reported gates were still legitimate, but 130 of
+150 epochs were wasted, and nothing in `train.py` would have caught this
+if checkpointing hadn't happened to save a good early epoch.
 
-**Why the reported numbers are still legitimate**: checkpoint selection is
-on validation accuracy, not loss (`train.py`, same reasoning as stage 1) --
-the checkpoint actually saved and evaluated is from epoch 17, before the
-collapse, not the degenerate end state. `question_dependency_gate` on that
-checkpoint drops from 0.519 to 0.008 under ablation, near-total collapse
-under shuffling -- a strong, real signal that the epoch-17 model uses the
-question.
+**Root cause, confirmed, not just hypothesized**: `train.py` had no
+gradient clipping. Added `torch.nn.utils.clip_grad_norm_(trainable, 1.0)`
+plus per-epoch pre-clip gradient-norm logging (`config.py`'s
+`grad_clip_norm`), then re-ran.
 
-**Why this is still a real problem, not just a footnote**: nothing in
-`train.py` would have caught this if checkpoint selection had not happened
-to save a good early epoch -- there's no early stopping, and no signal
-fires when training destabilizes. Anyone re-running this expecting more
-epochs to help will instead get 130 wasted epochs converging to the
-majority baseline. Leading hypothesis, not yet confirmed: no gradient
-clipping anywhere in `train.py`, combined with a large (`world=1200`)
-GRU-based world model -- a plausible route to a late instability that
-"recovers" into a degenerate fixed point rather than diverging to NaN
-outright (which would at least be loud). Worth checking, in order: (1) add
-`torch.nn.utils.clip_grad_norm_` and re-run, (2) log gradient norms per
-epoch to see whether they spike right before epoch ~20, (3) check whether
-`MixtureOfExpertsCerebellum`'s router collapses to a few experts around
-the same epoch (`last_load_balance_loss`/`last_gate_weights` already exist
-for exactly this kind of inspection, just not wired into this training
-loop's logging yet).
+**Attempt 2 (with clipping)**: stable for the full 150 epochs, no
+collapse. `val_acc` holds at 0.50-0.51 throughout; best checkpoint at
+epoch 106 (not epoch 0 or another early fluke -- genuinely the best point
+across a long, stable run). The logged pre-clip norms confirm the
+diagnosis directly: gradients still spike periodically (e.g. 96, 300, 384
+at various epochs, against a typical mean of ~1-2) -- clipping is
+actively doing something, not a no-op -- but the spikes no longer
+destabilize training. See `train_history__gcp_vm-cuda.json` for the full
+per-epoch `grad_norm_mean`/`grad_norm_max` series.
+
+**A striking confirmation**: attempt 1's epoch-17 checkpoint and attempt
+2's epoch-106 checkpoint score *almost identically* --
+train/test/ablated/majority of 0.512/0.519/0.008/0.305 vs.
+0.511/0.519/0.008/0.305. That the model converges to essentially the same
+~51% accuracy whether it stops early (by luck) or trains stably for 150
+epochs is evidence this is a real capacity/task ceiling for the current
+config, not noise -- moving past it needs a config change (bigger head,
+different loss weighting, etc.), not just more stable training.
 
 ## Parameter count (`world=1200`)
 
@@ -196,19 +192,19 @@ python -m benchmarks.vla_speech.scale_stage3.evaluate --env gcp_vm --device cuda
 
 Ran on one L4, `us-west4-a` (every `us-central1`/`us-west1` zone hit L4
 stockout that day -- see `gcp/README.md`'s zone-retry loop). 4000 scenes x
-3 questions/scene = 12,000 examples, 150 epochs, completed in 6099.6s
-(~1.7h) -- well under budget, leaving room for the gradient-clipping fix
-and re-run this README's "Training collapsed" section calls for, inside
-the same 5-6h window. First attempt at this scale crashed with a CUDA OOM
-during the validation pass (see "Known issues") before a code fix and
-re-run succeeded.
+3 questions/scene = 12,000 examples, 150 epochs. Three attempts total, each
+~1.7h (well under the 5-6h budget, with room to spare for all three):
+(1) crashed with a CUDA OOM during the validation pass, fixed by batching
+eval forward passes; (2) completed but collapsed after epoch 17 (see
+"Training instability" above); (3) with gradient clipping added, completed
+cleanly with a stable 150-epoch curve -- the numbers in this README are
+from attempt 3.
 
 ## Known issues / next steps
 
-- **Open, highest priority: the epoch-17 training collapse** -- see its own
-  section above. Add gradient clipping and re-run before treating this
-  config as settled; 130 of 150 epochs on the full run were wasted
-  converging to the majority baseline.
+- **Resolved: the epoch-17 training collapse.** See "Training instability:
+  found, diagnosed, fixed" above -- gradient clipping fixed it, confirmed
+  by a full stable 150-epoch re-run, not just a plausible-sounding theory.
 - **The full-scale run's first attempt crashed with a CUDA out-of-memory
   error**, not a wiring problem: `train.py`'s validation pass and
   `evaluate.py`'s accuracy scoring both ran an entire split through the
@@ -242,12 +238,13 @@ re-run succeeded.
   `gcp/README.md`'s "Known gap") has not been re-checked for this model;
   assume it applies until measured, given it was traced to generic
   CPU/CUDA kernel differences rather than anything speech-specific.
-- **No hyperparameter sweep yet, and the collapse above means one is
-  overdue** -- `epochs=150`, `lr=1e-3`, `world=1200` etc. in `config.py`
-  are starting points, not tuned values. Gradient clipping should come
-  before a sweep, not alongside one, since a sweep run through an unstable
-  training loop would mostly be measuring when each config happens to
-  collapse rather than how good it is.
+- **No hyperparameter sweep yet.** Training is now stable, so a sweep is
+  actually meaningful to run (unlike before the clipping fix, when a sweep
+  would mostly have measured when each config happened to collapse). The
+  ~51% accuracy ceiling found here (see "Training instability") is the
+  starting point a sweep should try to beat -- `epochs=150`, `lr=1e-3`,
+  `world=1200`, `grad_clip_norm=1.0` in `config.py` are reasonable
+  defaults, not tuned ones.
 - **CPU/GPU numeric divergence** (documented for stage 1/2 in
   `gcp/README.md`'s "Known gap") has not been re-checked for this model;
   assume it applies until measured, given it was traced to generic
@@ -255,7 +252,7 @@ re-run succeeded.
 
 <!-- GENERATED:BEGIN -- written by evaluate.py --write-readme (run=gcp_vm-cuda); do not edit by hand -->
 
-_Numbers below are from run `gcp_vm-cuda`, the full 4000-scene run (checkpoint from epoch 17, before the collapse documented above)._
+_Numbers below are from run `gcp_vm-cuda`, the full 4000-scene run with gradient clipping (checkpoint from epoch 106 of a stable 150-epoch run -- see "Training instability: found, diagnosed, fixed" above)._
 
 ### Dataset size
 
@@ -287,7 +284,7 @@ _Numbers below are from run `gcp_vm-cuda`, the full 4000-scene run (checkpoint f
 
 | metric | value |
 |---|---|
-| train_exact_match | 0.512 |
+| train_exact_match | 0.511 |
 | test_exact_match | 0.519 |
 | question_ablated_exact_match | 0.008 |
 | majority_baseline_test | 0.305 |

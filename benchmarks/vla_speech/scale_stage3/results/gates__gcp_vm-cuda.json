@@ -1,6 +1,6 @@
 {
   "gates": {
-    "train_exact_match": 0.511904776096344,
+    "train_exact_match": 0.5107142925262451,
     "test_exact_match": 0.5188888907432556,
     "question_ablated_exact_match": 0.008333333767950535,
     "majority_baseline_test": 0.3050000071525574
